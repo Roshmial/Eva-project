@@ -96,6 +96,8 @@ Minimum bar:
 - targeted test pass;
 - nearby regression suite pass when feasible.
 
+For parallel frontend/backend implementation, freeze one machine-readable contract before fan-out: OpenAPI, JSON Schema, or shared types. After merge, run an HTTP end-to-end scenario through the real entrypoints with non-demo identifiers and values. A passing backend suite plus a successful frontend build does not verify integration; field names, required inputs, identity headers, list envelopes, and response shapes can still disagree.
+
 For optimization tasks, verification is not complete until effect is measured.
 Preferred evidence, in order:
 - live telemetry/counters from the changed path;

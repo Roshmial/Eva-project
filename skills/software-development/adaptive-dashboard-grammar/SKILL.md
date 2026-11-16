@@ -1,6 +1,6 @@
 ---
 name: adaptive-dashboard-grammar
-description: Use when Hermes must build dashboard-style responses without relying on one fixed template. Enforces a stable envelope, section grammar, and selection policy based on task intent and data shape.
+description: Use when building or polishing analytical dashboards.
 version: 1.0.0
 author: Hermes Agent
 license: MIT
@@ -125,15 +125,7 @@ Practical rules:
 
 ### Function-specific expectations for explainable metrics
 
-For `it_analytics` dataset dashboards:
-- Prefer dynamic cards for incidents, availability, latency/performance, and MTTR when matching numeric fields exist.
-- If a date/period field exists, add a trend section for incidents or other operational load over time.
-- Performance sections should distinguish the typical level from the heavy-tail / degraded cases; a user must understand whether the issue is constant slowness or rare spikes.
-
-For `security` dataset dashboards:
-- Prefer dynamic cards for vulnerability backlog, control coverage, and average/peak risk signals when matching numeric fields exist.
-- If severity/priority/criticality exists, add a dedicated distribution section so the user sees whether risk sits in a few critical issues or in a broad medium backlog.
-- Explain control coverage in plain language: what is covered, what is not, and why a higher percentage matters.
+Keep only the always-on gate here: choose user-facing, function-relevant metrics and explain what they mean. Load `references/dynamic-explainable-metrics.md` for dataset-specific derivation patterns and IT/security examples.
 
 ## Extending business-function coverage without drift
 
@@ -161,26 +153,21 @@ Typical intents:
 - Important content must be visible immediately.
 - KPI cards alone are not enough when a visual slice is possible.
 - If numbers are weak, still keep a minimal visual scaffold plus explicit caveats.
+- Избегай `card soup`: собирай экран в три уровня `итог → причины → детализация`, объединяя связанные показатели общей сеткой и визуальной осью. Рамка вокруг каждого подпоказателя превращает панель в «кучу окошек» и разрушает управленческий рассказ.
+- В первом ряду оставляй только доступные и значимые KPI. Не заполняй его прочерками ради стабильного количества карточек; подменяй отсутствующий план/бюджет доступным показателем качества, риска или мощности, а ограничение показывай в сигналах.
+- Различай подтверждённый ноль и отсутствие данных. Пока источник или расчёт не выполнен, показывай `—`, причину недоступности и одно следующее действие; не формируй позитивные/негативные выводы из нулей-заглушек.
+- Выбирай одно primary action по наиболее критичному сигналу. Остальные действия делай вторичными и контекстными, иначе пользователь не понимает, что исправлять первым.
+- Для executive-экрана сокращай hero-зону: контекст, период, актуальность и статус должны оставлять основные KPI и первую причинную визуализацию выше линии сгиба.
+- Округляй проценты и суммы до управленческой точности и используй одинаковую точность во всех связанных местах. Цвет легенды должен совпадать с цветом соответствующего сегмента визуализации.
+- Для рабочих веб-дашбордов проводи визуальную приёмку с реальными данными и пустым состоянием на десктопе и мобильном viewport. Проверяй скриншотами и отдельно измеряй DOM-геометрию/`scrollWidth`, потому что визуальная модель может ошибочно принять границу снимка за переполнение или пропустить скрытый overflow.
+- Считай последний принятый пользователем визуальный слой базовой версией. Платформенную стилизацию делай как обратимую ветку/вариант и не заменяй ею основной артефакт до приёмки всего CJM; локально красивые кнопки не компенсируют распавшийся маршрут по экранам.
+- Если пользователь отклоняет визуальную адаптацию, сначала чисто верни последний принятый baseline, затем исправляй CJM поверх него. Не пытайся «дополировать» отклонённый слой дополнительными override-блоками: каскад скрывает источник регрессии и затрудняет возврат.
+
+- For platform-specific visual adaptation of working web dashboards, preserve information architecture and load `references/platform-specific-web-polish.md`; it covers reversible baselines, macOS typography/control alignment, responsive toolbars, validation states, and geometry-based visual QA.
 
 ## Intent-aware fallback and normalization rules
 
-When upstream collection or LLM synthesis is weak, do not fall back to technical stubs like `Минимальная визуализация`, cards about `source_mode/global_only`, or a chart whose only payload is the connector/source label. Those blocks may be technically valid JSON, but they are analytically useless and degrade user trust.
-
-Use intent-aware minimal content instead:
-- `market_overview` → players, market signals, positioning, constraints;
-- `comparison` → criteria, differences, trade-offs;
-- `trend` → dynamics, turning points, drivers;
-- `segmentation` → segments, distinctions, grouping criteria;
-- `history_evolution` → stages plus shifts in role/practice/architecture;
-- `evidence_board` → what is confirmed, what is missing, source-backed examples.
-
-Practical rules:
-- Summary cards should describe the analytical focus and constraints, not backend routing internals.
-- Fallback sections should preserve meaning even when the payload is thin; they must not merely prove that a renderer can draw a section kind.
-- `comparison` should usually elevate `matrix_list` into the primary visual set; a plain text summary plus low-priority bars is usually the wrong default.
-- `evidence_board` should prefer `post_list`/evidence-style sections and explicit gaps over generic visual placeholders.
-- `history_evolution` must avoid duplicating the same text in both `timeline_list` and `matrix_list`; the matrix should show a different analytical slice (for example shifts by role, architecture, or operating model), not a second numbering of the same stages.
-- If there is not enough evidence for a real quantitative chart, prefer a contentful text/matrix/post fallback with clear caveats over fake chart-like filler.
+Never fall back to technical routing stubs or fake charts. Preserve the requested analytical intent, expose evidence gaps, and use a contentful text/matrix/evidence block when quantitative support is too weak. Load `references/intent-aware-contentful-fallbacks.md` for the intent decision table and `references/dashboard-fallback-and-followup-routing-lessons.md` for repair routing after a weak result.
 
 ## Delivery contract for Hermes Web dashboards
 
@@ -215,13 +202,7 @@ For trend-oriented requests:
 
 ## Source relevance rules for web-collected dashboards
 
-When the dashboard depends on open-web collection:
-- validate the chain `query -> candidate URLs -> fetched documents -> dashboard sections`, not just the final JSON envelope;
-- score URL candidates against the analytical subject before fetch, especially for short IT acronyms and hybrid Russian/English subjects such as `BI`, `ERP`, `CRM`, `OLAP`, `DSS`;
-- expand important acronyms into domain terms when building search intent (for example `BI -> business intelligence`, `OLAP -> online analytical processing`, `DSS -> decision support system`), otherwise search may drift into irrelevant generic pages;
-- for historical / evolution requests, prefer focused domain queries (for example `"business intelligence" history evolution OLAP DSS data warehousing`) over the raw full user sentence;
-- do not stop at the first non-empty candidate set. Compare candidate sets across queries and select the most relevant set, because the first query may return generic or polluted results while a later focused query returns the actual domain sources;
-- after fetch, require at least one subject match in the document set. If nothing relevant survives, fail honestly instead of building a dashboard on irrelevant help pages, generic support articles, or unrelated product docs.
+Validate the full chain `query → candidate URLs → fetched documents → sections`; a valid dashboard envelope cannot rescue irrelevant evidence. Compare focused query variants, expand ambiguous acronyms, require subject matches after fetch, and fail honestly when no relevant set survives. Load `references/web-source-relevance-and-historical-dashboard-lessons.md` for the detailed acquisition and verification recipe.
 
 ## Runtime / product pitfalls
 

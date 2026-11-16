@@ -39,7 +39,15 @@ Treat hardening as a live change with lockout risk. Inspect first, preserve the 
    - Confirm service state and enablement so the fix survives restart.
    - Re-read logs after restart for bind errors, dependency failures, or authentication regressions.
 
-6. Prioritize controls by risk reduction.
+6. Expose temporary demo applications through a narrow gate.
+   - Bind the application to `127.0.0.1` and publish it through an outbound HTTPS tunnel or an authenticated reverse proxy; do not open the application port on `0.0.0.0` merely to obtain a shareable link.
+   - Use a separate demo database and state explicitly that production or sensitive data must not be uploaded while the application still has demo identity/RBAC.
+   - Put an access gate in front of the whole application. Verify the public path returns `403` without access, establishes a cookie or session through the gated entry point, and returns `200` for both the SPA root and API afterward.
+   - Never let a query-string access token reach request logs. Disable access logging before the first gated request or use a header/cookie bootstrap; if a token appears in tool output or logs, rotate it immediately and restart the protected service.
+   - Confirm both the application and tunnel processes remain supervised or intentionally persistent, and confirm the application listener remains loopback-only with `ss -ltnp`.
+   - Label account-less quick tunnels as temporary and without an uptime guarantee; use a named tunnel, stable domain, and real authentication for durable or production access.
+
+7. Prioritize controls by risk reduction.
    - First: security updates, key-only SSH, no direct root login, restricted public listeners, and firewall/security-group allowlists.
    - Next: TLS/reverse proxy, rate limiting, Fail2ban/CrowdSec where appropriate, secret rotation, and application-level authorization review.
    - Treat SSH tarpits such as Endlessh as optional telemetry/noise reduction only; they do not replace patching, authentication hardening, or network access control.

@@ -20,15 +20,15 @@
       "schedule_display": "0 15 * * *",
       "repeat": {
         "times": null,
-        "completed": 170
+        "completed": 177
       },
       "enabled": true,
       "state": "scheduled",
       "paused_at": null,
       "paused_reason": null,
       "created_at": "2026-05-27T15:43:18.595108+00:00",
-      "next_run_at": "2026-11-09T15:00:00+00:00",
-      "last_run_at": "2026-11-08T15:00:40.098662+00:00",
+      "next_run_at": "2026-11-16T15:00:00+00:00",
+      "last_run_at": "2026-11-15T15:00:43.007801+00:00",
       "last_status": "error",
       "last_error": "RuntimeError: HTTP 429: The usage limit has been reached",
       "last_delivery_error": null,
@@ -45,19 +45,19 @@
       "workdir": "/home/hermes/workspace/TG-API",
       "profile": null,
       "fire_claim": null,
-      "failure_streak": 1,
+      "failure_streak": 2,
       "last_dispatch": {
-        "scheduled_at": "2026-11-08T15:00:00+00:00",
-        "dispatched_at": "2026-11-08T15:00:16.169452+00:00",
-        "lateness_seconds": 16.2,
+        "scheduled_at": "2026-11-15T15:00:00+00:00",
+        "dispatched_at": "2026-11-15T15:00:18.045584+00:00",
+        "lateness_seconds": 18.0,
         "kind": "on_time"
       },
       "last_failure": {
-        "at": "2026-11-08T15:00:40.098662+00:00",
+        "at": "2026-11-15T15:00:43.007801+00:00",
         "detail": "RuntimeError: HTTP 429: The usage limit has been reached"
       },
       "canonical_completions": [
-        "405053e3817f428c833a61ccfe99f5d7"
+        "451c4bbd32e04d7c85207276871978fd"
       ]
     },
     {
@@ -80,15 +80,15 @@
       "schedule_display": "55 14 * * *",
       "repeat": {
         "times": null,
-        "completed": 169
+        "completed": 176
       },
       "enabled": true,
       "state": "scheduled",
       "paused_at": null,
       "paused_reason": null,
       "created_at": "2026-05-28T14:07:14.429160+00:00",
-      "next_run_at": "2026-11-09T14:55:00+00:00",
-      "last_run_at": "2026-11-08T14:55:31.933370+00:00",
+      "next_run_at": "2026-11-16T14:55:00+00:00",
+      "last_run_at": "2026-11-15T14:55:28.967566+00:00",
       "last_status": "ok",
       "last_error": null,
       "last_delivery_error": null,
@@ -105,8 +105,8 @@
       "fire_claim": null,
       "failure_streak": 0,
       "last_dispatch": {
-        "scheduled_at": "2026-11-08T14:55:00+00:00",
-        "dispatched_at": "2026-11-08T14:55:16.157196+00:00",
+        "scheduled_at": "2026-11-15T14:55:00+00:00",
+        "dispatched_at": "2026-11-15T14:55:16.155322+00:00",
         "lateness_seconds": 16.2,
         "kind": "on_time"
       }
@@ -131,15 +131,15 @@
       "schedule_display": "30 15 * * 0",
       "repeat": {
         "times": null,
-        "completed": 31
+        "completed": 32
       },
       "enabled": true,
       "state": "scheduled",
       "paused_at": null,
       "paused_reason": null,
       "created_at": "2026-05-28T14:07:15.436653+00:00",
-      "next_run_at": "2026-11-15T15:30:00+00:00",
-      "last_run_at": "2026-11-08T15:31:37.204050+00:00",
+      "next_run_at": "2026-11-22T15:30:00+00:00",
+      "last_run_at": "2026-11-15T15:31:32.961572+00:00",
       "last_status": "ok",
       "last_error": null,
       "last_delivery_error": null,
@@ -155,8 +155,8 @@
       "profile": null,
       "fire_claim": null,
       "last_dispatch": {
-        "scheduled_at": "2026-11-08T15:30:00+00:00",
-        "dispatched_at": "2026-11-08T15:30:16.137934+00:00",
+        "scheduled_at": "2026-11-15T15:30:00+00:00",
+        "dispatched_at": "2026-11-15T15:30:16.144748+00:00",
         "lateness_seconds": 16.1,
         "kind": "on_time"
       },
@@ -182,17 +182,17 @@
       "schedule_display": "0 17 * * 0",
       "repeat": {
         "times": null,
-        "completed": 30
+        "completed": 31
       },
       "enabled": true,
       "state": "scheduled",
       "paused_at": null,
       "paused_reason": null,
       "created_at": "2026-05-29T23:47:34.685920+00:00",
-      "next_run_at": "2026-11-15T17:00:00+00:00",
-      "last_run_at": "2026-11-08T17:01:02.199735+00:00",
-      "last_status": "ok",
-      "last_error": null,
+      "next_run_at": "2026-11-22T17:00:00+00:00",
+      "last_run_at": "2026-11-15T17:00:36.245843+00:00",
+      "last_status": "error",
+      "last_error": "RuntimeError: HTTP 429: The usage limit has been reached",
       "last_delivery_error": null,
       "deliver": "origin",
       "origin": {
@@ -210,18 +210,18 @@
       "profile": null,
       "fire_claim": null,
       "last_dispatch": {
-        "scheduled_at": "2026-11-08T17:00:00+00:00",
-        "dispatched_at": "2026-11-08T17:00:16.137326+00:00",
+        "scheduled_at": "2026-11-15T17:00:00+00:00",
+        "dispatched_at": "2026-11-15T17:00:16.144846+00:00",
         "lateness_seconds": 16.1,
         "kind": "on_time"
       },
-      "failure_streak": 0,
+      "failure_streak": 1,
       "last_failure": {
-        "at": "2026-11-01T17:00:36.027703+00:00",
+        "at": "2026-11-15T17:00:36.245843+00:00",
         "detail": "RuntimeError: HTTP 429: The usage limit has been reached"
       },
       "canonical_completions": [
-        "383a79c2da7a43538ed5b1d1ae6cf086"
+        "6ffa89b68e764ea58320693dbfe80ecc"
       ]
     },
     {
@@ -244,17 +244,17 @@
       "schedule_display": "45 6 * * 1",
       "repeat": {
         "times": 999,
-        "completed": 32
+        "completed": 33
       },
       "enabled": true,
       "state": "scheduled",
       "paused_at": null,
       "paused_reason": null,
       "created_at": "2026-06-01T06:55:18.124834+00:00",
-      "next_run_at": "2026-11-09T06:45:00+00:00",
-      "last_run_at": "2026-11-02T06:45:34.225939+00:00",
-      "last_status": "error",
-      "last_error": "RuntimeError: HTTP 429: The usage limit has been reached",
+      "next_run_at": "2026-11-16T06:45:00+00:00",
+      "last_run_at": "2026-11-09T06:48:23.805350+00:00",
+      "last_status": "ok",
+      "last_error": null,
       "last_delivery_error": null,
       "deliver": "origin",
       "origin": {
@@ -271,18 +271,18 @@
       "profile": null,
       "fire_claim": null,
       "last_dispatch": {
-        "scheduled_at": "2026-11-02T06:45:00+00:00",
-        "dispatched_at": "2026-11-02T06:45:16.149516+00:00",
+        "scheduled_at": "2026-11-09T06:45:00+00:00",
+        "dispatched_at": "2026-11-09T06:45:16.139090+00:00",
         "lateness_seconds": 16.1,
         "kind": "on_time"
       },
-      "failure_streak": 1,
+      "failure_streak": 0,
       "last_failure": {
         "at": "2026-11-02T06:45:34.225939+00:00",
         "detail": "RuntimeError: HTTP 429: The usage limit has been reached"
       },
       "canonical_completions": [
-        "77f64f1ff7d9441b8c0f1923e14bd0a5"
+        "a0ea62a4a5c84d0899efb74909baf29d"
       ]
     },
     {
@@ -305,15 +305,15 @@
       "schedule_display": "20 18 * * *",
       "repeat": {
         "times": null,
-        "completed": 159
+        "completed": 166
       },
       "enabled": true,
       "state": "scheduled",
       "paused_at": null,
       "paused_reason": null,
       "created_at": "2026-06-03T13:04:32.165457+00:00",
-      "next_run_at": "2026-11-09T18:20:00+00:00",
-      "last_run_at": "2026-11-08T18:20:28.297273+00:00",
+      "next_run_at": "2026-11-16T18:20:00+00:00",
+      "last_run_at": "2026-11-15T18:20:29.050333+00:00",
       "last_status": "ok",
       "last_error": null,
       "last_delivery_error": null,
@@ -330,8 +330,8 @@
       "fire_claim": null,
       "failure_streak": 0,
       "last_dispatch": {
-        "scheduled_at": "2026-11-08T18:20:00+00:00",
-        "dispatched_at": "2026-11-08T18:20:16.145694+00:00",
+        "scheduled_at": "2026-11-15T18:20:00+00:00",
+        "dispatched_at": "2026-11-15T18:20:16.140247+00:00",
         "lateness_seconds": 16.1,
         "kind": "on_time"
       },
@@ -360,15 +360,15 @@
       "schedule_display": "every 120m",
       "repeat": {
         "times": null,
-        "completed": 1820
+        "completed": 1903
       },
       "enabled": true,
       "state": "scheduled",
       "paused_at": null,
       "paused_reason": null,
       "created_at": "2026-06-06T23:55:03.424901+00:00",
-      "next_run_at": "2026-11-09T07:02:22.729361+00:00",
-      "last_run_at": "2026-11-09T05:02:22.729361+00:00",
+      "next_run_at": "2026-11-16T06:25:20.218839+00:00",
+      "last_run_at": "2026-11-16T04:25:20.218839+00:00",
       "last_status": "ok",
       "last_error": null,
       "last_delivery_error": null,
@@ -385,9 +385,9 @@
       "fire_claim": null,
       "failure_streak": 0,
       "last_dispatch": {
-        "scheduled_at": "2026-11-09T05:01:19.356196+00:00",
-        "dispatched_at": "2026-11-09T05:02:16.139304+00:00",
-        "lateness_seconds": 56.8,
+        "scheduled_at": "2026-11-16T04:24:21.806821+00:00",
+        "dispatched_at": "2026-11-16T04:25:16.144255+00:00",
+        "lateness_seconds": 54.3,
         "kind": "on_time"
       },
       "last_failure": {
@@ -418,17 +418,17 @@
       "schedule_display": "30 4 * * *",
       "repeat": {
         "times": null,
-        "completed": 288
+        "completed": 295
       },
       "enabled": true,
       "state": "scheduled",
       "paused_at": null,
       "paused_reason": null,
       "created_at": "2026-06-09T08:53:20.923608+00:00",
-      "next_run_at": "2026-11-10T04:30:00+00:00",
-      "last_run_at": "2026-11-09T04:30:35.165800+00:00",
-      "last_status": "ok",
-      "last_error": null,
+      "next_run_at": "2026-11-17T04:30:00+00:00",
+      "last_run_at": "2026-11-16T04:30:36.238631+00:00",
+      "last_status": "error",
+      "last_error": "RuntimeError: HTTP 429: The usage limit has been reached",
       "last_delivery_error": null,
       "deliver": "origin",
       "origin": {
@@ -443,19 +443,19 @@
       "workdir": "/home/hermes/workspace",
       "profile": null,
       "fire_claim": null,
-      "failure_streak": 0,
+      "failure_streak": 1,
       "last_dispatch": {
-        "scheduled_at": "2026-11-09T04:30:00+00:00",
-        "dispatched_at": "2026-11-09T04:30:16.138407+00:00",
+        "scheduled_at": "2026-11-16T04:30:00+00:00",
+        "dispatched_at": "2026-11-16T04:30:16.147733+00:00",
         "lateness_seconds": 16.1,
         "kind": "on_time"
       },
       "last_failure": {
-        "at": "2026-11-04T04:30:39.267187+00:00",
+        "at": "2026-11-16T04:30:36.238631+00:00",
         "detail": "RuntimeError: HTTP 429: The usage limit has been reached"
       },
       "canonical_completions": [
-        "f9496ab3de5a40a89183eb8d8b96bff9"
+        "c0cbdff0992e44a7a29190cc846f26bb"
       ]
     },
     {
@@ -478,17 +478,17 @@
       "schedule_display": "35 4 * * *",
       "repeat": {
         "times": null,
-        "completed": 147
+        "completed": 154
       },
       "enabled": true,
       "state": "scheduled",
       "paused_at": null,
       "paused_reason": null,
       "created_at": "2026-06-14T19:58:38.653901+00:00",
-      "next_run_at": "2026-11-10T04:35:00+00:00",
-      "last_run_at": "2026-11-09T04:36:19.106985+00:00",
-      "last_status": "ok",
-      "last_error": null,
+      "next_run_at": "2026-11-17T04:35:00+00:00",
+      "last_run_at": "2026-11-16T04:35:33.186377+00:00",
+      "last_status": "error",
+      "last_error": "RuntimeError: HTTP 429: The usage limit has been reached",
       "last_delivery_error": null,
       "deliver": "local",
       "origin": {
@@ -500,18 +500,18 @@
       "enabled_toolsets": null,
       "workdir": "/home/hermes/workspace",
       "fire_claim": null,
-      "failure_streak": 0,
+      "failure_streak": 1,
       "last_dispatch": {
-        "scheduled_at": "2026-11-09T04:35:00+00:00",
-        "dispatched_at": "2026-11-09T04:35:16.148610+00:00",
+        "scheduled_at": "2026-11-16T04:35:00+00:00",
+        "dispatched_at": "2026-11-16T04:35:16.138943+00:00",
         "lateness_seconds": 16.1,
         "kind": "on_time"
       },
       "canonical_completions": [
-        "5681f2c0b2da4825b74dc44e1cd0f8c1"
+        "40a5c88d860948829ee9d6e752865a58"
       ],
       "last_failure": {
-        "at": "2026-11-04T04:35:33.319858+00:00",
+        "at": "2026-11-16T04:35:33.186377+00:00",
         "detail": "RuntimeError: HTTP 429: The usage limit has been reached"
       }
     },
@@ -535,15 +535,15 @@
       "schedule_display": "5 5 * * 0",
       "repeat": {
         "times": null,
-        "completed": 21
+        "completed": 22
       },
       "enabled": true,
       "state": "scheduled",
       "paused_at": null,
       "paused_reason": null,
       "created_at": "2026-06-14T19:58:39.664902+00:00",
-      "next_run_at": "2026-11-15T05:05:00+00:00",
-      "last_run_at": "2026-11-08T05:10:31.189696+00:00",
+      "next_run_at": "2026-11-22T05:05:00+00:00",
+      "last_run_at": "2026-11-15T05:10:39.455520+00:00",
       "last_status": "ok",
       "last_error": null,
       "last_delivery_error": null,
@@ -559,13 +559,13 @@
       "fire_claim": null,
       "failure_streak": 0,
       "last_dispatch": {
-        "scheduled_at": "2026-11-08T05:05:00+00:00",
-        "dispatched_at": "2026-11-08T05:05:16.141783+00:00",
+        "scheduled_at": "2026-11-15T05:05:00+00:00",
+        "dispatched_at": "2026-11-15T05:05:16.132307+00:00",
         "lateness_seconds": 16.1,
         "kind": "on_time"
       },
       "canonical_completions": [
-        "38cfe2c350b8448c81d94a4de04bef7f"
+        "9c086c74f87f4677aba2ef6cb90cc033"
       ]
     },
     {
@@ -588,15 +588,15 @@
       "schedule_display": "0 6 * * 1",
       "repeat": {
         "times": null,
-        "completed": 22
+        "completed": 23
       },
       "enabled": true,
       "state": "scheduled",
       "paused_at": null,
       "paused_reason": null,
       "created_at": "2026-06-17T19:26:57.855186+00:00",
-      "next_run_at": "2026-11-16T06:00:00+00:00",
-      "last_run_at": "2026-11-02T06:00:28.926824+00:00",
+      "next_run_at": "2026-11-23T06:00:00+00:00",
+      "last_run_at": "2026-11-09T06:00:25.310661+00:00",
       "last_status": "ok",
       "last_error": null,
       "last_delivery_error": null,
@@ -610,12 +610,12 @@
       "enabled_toolsets": null,
       "workdir": null,
       "fire_claim": {
-        "at": "2026-11-09T06:00:19.242397+00:00",
-        "by": "server-oig0ig:1272718:62b8a864df884266b8b8d30d018c7bdf"
+        "at": "2026-11-16T06:00:20.139500+00:00",
+        "by": "server-oig0ig:1272718:4d91db78174b46d29e7d9442b00f34a1"
       },
       "last_dispatch": {
-        "scheduled_at": "2026-11-09T06:00:00+00:00",
-        "dispatched_at": "2026-11-09T06:00:16.135094+00:00",
+        "scheduled_at": "2026-11-16T06:00:00+00:00",
+        "dispatched_at": "2026-11-16T06:00:16.142338+00:00",
         "lateness_seconds": 16.1,
         "kind": "on_time"
       },
@@ -650,20 +650,20 @@
       "schedule_display": "45 3 * * 1",
       "repeat": {
         "times": null,
-        "completed": 9
+        "completed": 10
       },
       "enabled": true,
       "state": "scheduled",
       "paused_at": null,
       "paused_reason": null,
       "created_at": "2026-09-11T06:03:08.870344+00:00",
-      "next_run_at": "2026-11-16T03:45:00+00:00",
-      "last_run_at": "2026-11-09T03:47:52.123716+00:00",
-      "last_status": "ok",
-      "last_error": null,
+      "next_run_at": "2026-11-23T03:45:00+00:00",
+      "last_run_at": "2026-11-16T03:45:36.827206+00:00",
+      "last_status": "error",
+      "last_error": "RuntimeError: HTTP 429: The usage limit has been reached",
       "last_delivery_error": null,
       "last_delivery_unverified": null,
-      "failure_streak": 0,
+      "failure_streak": 1,
       "deliver": "local",
       "origin": {
         "platform": "telegram",
@@ -680,20 +680,20 @@
       "workdir": "/home/hermes/workspace",
       "failure_deliver": "local",
       "last_dispatch": {
-        "scheduled_at": "2026-11-09T03:45:00+00:00",
-        "dispatched_at": "2026-11-09T03:45:16.147302+00:00",
+        "scheduled_at": "2026-11-16T03:45:00+00:00",
+        "dispatched_at": "2026-11-16T03:45:16.146218+00:00",
         "lateness_seconds": 16.1,
         "kind": "on_time"
       },
       "fire_claim": null,
       "canonical_completions": [
-        "150114f9c198436383570f33251b459d"
+        "49a5ba1f518f4969ba758a2ae80e07b6"
       ],
       "last_failure": {
-        "at": "2026-11-02T03:45:34.219796+00:00",
+        "at": "2026-11-16T03:45:36.827206+00:00",
         "detail": "RuntimeError: HTTP 429: The usage limit has been reached"
       }
     }
   ],
-  "updated_at": "2026-11-09T06:00:19.243787+00:00"
+  "updated_at": "2026-11-16T06:00:20.140759+00:00"
 }
