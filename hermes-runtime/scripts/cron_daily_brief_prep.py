@@ -19,7 +19,7 @@ import yaml
 TZ = ZoneInfo('Europe/Moscow')
 DAILY_OUT = Path('/home/hermes/.hermes/cron/output/329913efa98a')
 REGISTRY_PATH = Path('/home/hermes/workspace/eva-daily-usefulness-registry.yaml')
-WEATHER_URL = 'https://pogoda.mail.ru/prognoz/moskva/'
+WEATHER_URL = 'https://api.open-meteo.com/v1/forecast'
 POOL_FAMILIES = frozenset({'work', 'learning', 'communication', 'finance', 'body', 'systems', 'digital', 'life-quality'})
 RESOURCE_FAMILIES = frozenset({'video', 'audio', 'article', 'route', 'culture', 'tool'})
 
@@ -117,12 +117,12 @@ def is_actionable_linked_item(item: dict) -> bool:
     return any(marker in normalize(text) for marker in action_markers)
 
 
-def eligible_small_items(registry: dict, rain_likely: bool) -> list[dict]:
+def eligible_small_items(registry: dict, precipitation_likely: bool) -> list[dict]:
     items = [
         item for item in allowed_items(registry.get('small_items', []), registry.get('semantic_bans', []))
         if is_actionable_linked_item(item)
     ]
-    if rain_likely:
+    if precipitation_likely:
         items = [item for item in items if item.get('family') != 'walk']
     return items
 
@@ -185,52 +185,56 @@ def choose_pair(
     return main_item, small_item
 
 
-def fetch_weather_summary() -> dict:
-    html = requests.get(WEATHER_URL, timeout=20, headers={'User-Agent': 'Mozilla/5.0'}).text
-    current_match = re.search(r'В Москве \([^)]*\) \+?(\d+)&deg;C, ([^"<]+)', html)
-    current_temp = int(current_match.group(1)) if current_match else None
-    current_text = current_match.group(2).strip() if current_match else ''
+# WMO weather codes used by the Open-Meteo daily forecast.
+WEATHER_CONDITIONS = {
+    0: 'ясно', 1: 'малооблачно', 2: 'переменная облачность', 3: 'пасмурно',
+    45: 'туман', 48: 'туман с изморозью',
+    **dict.fromkeys((51, 53, 55), 'возможна морось'),
+    **dict.fromkeys((56, 57), 'возможна переохлаждённая морось'),
+    **dict.fromkeys((61, 63, 65, 80, 81, 82), 'возможен дождь'),
+    **dict.fromkeys((66, 67), 'возможен ледяной дождь'),
+    **dict.fromkeys((71, 73, 75, 77, 85, 86), 'возможен снег'),
+    **dict.fromkeys((95, 96, 99), 'возможна гроза'),
+}
+DAILY_WEATHER_FIELDS = ('temperature_2m_min', 'temperature_2m_max', 'weather_code')
 
-    hour_pattern = re.compile(r'ForecastHourItem.*?<div[^>]*>(\d{2}:\d{2})</div>.*?svg/(\d+)\.svg.*?<div[^>]*>\+?(\d+).*?<a href="/prognoz/moskva/24hours/#h-(\d{4}-\d{2}-\d{2})-(\d{2})"', re.S)
-    temps = []
-    rain_likely = False
-    target_day = None
-    for match in hour_pattern.finditer(html):
-        icon = match.group(2)
-        temp = int(match.group(3))
-        iso_day = match.group(4)
-        hour = int(match.group(5))
-        if target_day is None:
-            target_day = iso_day
-        if iso_day != target_day:
-            continue
-        temps.append((hour, temp))
-        if icon in {'09', '10', '11', '12', '13'}:
-            rain_likely = True
 
-    day_temps = [temp for hour, temp in temps if 8 <= hour <= 20]
-    if current_temp is not None and current_text:
-        if day_temps:
-            low, high = min(day_temps), max(day_temps)
-            temp_text = f'+{low}…+{high} °C' if low != high else f'около +{high} °C'
-        else:
-            temp_text = f'около +{current_temp} °C'
-        raw_condition = current_text.rstrip('.').lower()
-        natural_conditions = {
-            'облачность с просветами': 'облачно с прояснениями',
-            'переменная облачность': 'облачно с прояснениями',
-            'небольшая облачность': 'облачно с прояснениями',
-        }
-        condition = natural_conditions.get(raw_condition, raw_condition)
-        line = f'В Москве {temp_text}, {condition}'
-        line += '; временами дождь.' if rain_likely else '; без дождя.'
-    else:
+def render_weather(payload: dict, today: str) -> tuple[str, bool]:
+    if payload['timezone'] != TZ.key:
+        raise ValueError('Unexpected forecast timezone')
+    daily = payload['daily']
+    if daily['time'] != [today]:
+        raise ValueError('Expected one forecast for the requested Moscow date')
+    units = payload['daily_units']
+    if any(units[key] != '°C' for key in DAILY_WEATHER_FIELDS[:2]):
+        raise ValueError('Expected temperatures in Celsius')
+    (low,), (high,), (code,) = (daily[key] for key in DAILY_WEATHER_FIELDS)
+    if not all(type(value) in (int, float) and -90 <= value <= 60 for value in (low, high)) or low > high:
+        raise ValueError('Invalid daily temperatures')
+    if type(code) is not int or code not in WEATHER_CONDITIONS:
+        raise ValueError('Unknown daily weather code')
+
+    def degrees(value: float) -> str:
+        rounded = round(value)
+        return f'{rounded:+d}'.replace('-', '−') if rounded else '0'
+
+    temp = f'{degrees(low)}…{degrees(high)}' if round(low) != round(high) else f'около {degrees(low)}'
+    return f'В Москве {temp} °C, {WEATHER_CONDITIONS[code]}.', code >= 51
+
+
+def fetch_weather_summary(today: str) -> dict:
+    try:
+        response = requests.get(WEATHER_URL, params={
+            'latitude': 55.7558, 'longitude': 37.6173, 'timezone': TZ.key,
+            'start_date': today, 'end_date': today,
+            'daily': ','.join(DAILY_WEATHER_FIELDS), 'temperature_unit': 'celsius',
+        }, timeout=10)
+        response.raise_for_status()
+        line, precipitation_likely = render_weather(response.json(), today)
+    except (requests.RequestException, KeyError, TypeError, ValueError):
         line = 'Погода в Москве: прогноз сейчас не удалось подтвердить.'
-    return {
-        'url': WEATHER_URL,
-        'weather_line': line,
-        'rain_likely': rain_likely,
-    }
+        precipitation_likely = True  # Skip weather-dependent routes on unknown conditions.
+    return {'url': WEATHER_URL, 'weather_line': line, 'precipitation_likely': precipitation_likely}
 
 
 def main() -> None:
@@ -242,11 +246,11 @@ def main() -> None:
     recent = recent_final_texts(int(settings.get('recent_window', 14)))
     preview_count = int(settings.get('preview_count', 7))
     cooldown = int(settings.get('same_family_cooldown', 4))
-    weather = fetch_weather_summary()
+    weather = fetch_weather_summary(today)
     seed = now.date().toordinal()
 
     main_items = eligible_main_items(registry)
-    small_items = eligible_small_items(registry, weather['rain_likely'])
+    small_items = eligible_small_items(registry, weather['precipitation_likely'])
     if not main_items:
         raise RuntimeError('Daily registry has no valid main candidates after semantic bans')
     main_item, small_item = choose_pair(main_items, small_items, recent, seed, cooldown)

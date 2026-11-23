@@ -887,8 +887,15 @@ the `cronjob` tool, the `hermes cron` CLI (`list`, `add`, `edit`,
   job), `context_from` (chain job A's output into job B), `workdir`
   (run in a specific dir with its `AGENTS.md` / `CLAUDE.md` loaded),
   multi-platform delivery.
-- **Invariants:** 3-minute hard interrupt per run, `.tick.lock` file
-  prevents duplicate ticks across processes, cron sessions pass
+- **Timeout triage:** On runtimes with `cron/scheduler.py::_run_agent_with_watchdog`,
+  the agent watchdog measures inactivity, not total run duration. It defaults to
+  600 seconds; `HERMES_CRON_TIMEOUT` overrides it (`0` disables this watchdog).
+  Attached scripts have a separate timeout (`cron.script_timeout_seconds` or
+  `HERMES_CRON_SCRIPT_TIMEOUT`). Diagnose using the exact attempt in
+  `hermes cron runs <job-id>`, the scheduler's `idle for` / `last_activity` log,
+  and the output artifact. Do not infer a timeout from elapsed time alone.
+- **Other invariants:** `.tick.lock` prevents duplicate ticks across processes,
+  cron sessions pass
   `skip_memory=True` by default, and cron deliveries are framed with a
   header/footer instead of being mirrored into the target gateway
   session (keeps role alternation intact).

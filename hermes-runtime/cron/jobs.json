@@ -3,7 +3,7 @@
     {
       "id": "c0846e6fe8c7",
       "name": "daily-telegram-it-consulting-digest",
-      "prompt": "Ежедневный digest Telegram-каналов по ИТ-консалтингу для Миши.\n\nРабочая папка: /home/hermes/workspace/TG-API.\nСкрипт перед этим сообщением уже вывел JSON-контекст. Используй его как источник фактов о последнем collector run.\n\nПорядок работы:\n1. Если `collector_status` = `no_new_messages`, верни только: `Дайджест ИТ-консалтинга за DD.MM.YYYY. Важных обновлений по мониторингу сегодня не найдено.`\n2. Если `collector_status` не `ok`, верни короткую строку: `Дайджест сегодня не собран: ошибка в подготовке данных.`\n3. Если `digest_payload_path` или `csv_path` отсутствует либо недоступен, верни: `Дайджест сегодня не собран: недоступен подготовленный файл данных.`\n4. При `collector_status = ok` открой `digest_payload_path`. Используй только данные из него.\n5. Статистика: `Обработано непустых сообщений: N; в дайджесте: M.`\n6. Отбери до 10 сильных пунктов по `top_candidates`.\n7. Для каждого пункта: короткая тема; канал; нормализованное время; [пост](url); `Краткое содержание` в 2–3 коротких фразах строго по payload; `Ссылки` только при наличии external_links.\n8. Не показывай Telegram-метрики, reasoning, QA-комментарии, внутренние selection_reasons и строку о необходимости уточнения классификации.\n9. В конце приложи CSV как `MEDIA:/absolute/path`.\n\nФормат: заголовок, статистика, пункты, затем `MEDIA:...`.\nФинальный текст готов к отправке. Не добавляй служебные комментарии, мета-пояснения, внутреннюю проверку, валидацию дат или процесс отбора.",
+      "prompt": "Ежедневный digest Telegram-каналов по ИТ-консалтингу для Миши.\n\nРабочая папка: /home/hermes/workspace/TG-API.\nСкрипт перед этим сообщением уже вывел JSON-контекст. Используй его как источник фактов о подготовленном выпуске. Если в контексте ошибка скрипта или нет обязательных файлов, начни ответ отдельной строкой [CRON_FAILURE], затем кратко назови причину. Не подбирай файлы из других запусков. Если `has_catchup` = true, после заголовка укажи, что выпуск включает пропущенные подборки, и покажи диапазон по `collection_dates` (одну дату, если она одна). Статистика и CSV охватывают весь объединённый набор.\n\nПорядок работы:\n1. Если `collector_status` = `no_new_messages`, верни только: `Дайджест ИТ-консалтинга за DD.MM.YYYY. Важных обновлений по мониторингу сегодня не найдено.`\n2. Если `collector_status` не `ok`, отметь ошибку через [CRON_FAILURE] отдельной первой строкой.\n3. Если `digest_payload_path` или `csv_path` отсутствует либо недоступен, отметь ошибку через [CRON_FAILURE] отдельной первой строкой.\n4. При `collector_status = ok` открой `digest_payload_path`. Используй только данные из него.\n5. Статистика: `Обработано непустых сообщений: N; в дайджесте: M.` В M посчитай все фактически показанные пункты обоих блоков.\n6. `top_candidates` — только свежая подборка: отбери до 10 пунктов как обычно. Если `has_catchup` = true, добавь отдельный блок «Главное из пропущенных выпусков». Для него сравни кандидатов из всех дневных подборок `catchup_daily_shortlists` и отобери до 10 пунктов суммарно за весь пропущенный период, а не по 10 на день. Объединяй материалы об одном событии в один пункт; отдавай приоритет значимости для ИТ-консалтинга, не добивай список до 10 слабыми новостями. Если свежих кандидатов нет, оставь только блок пропущенных выпусков. Не повторяй одну новость в двух блоках.\n7. Для каждого пункта: короткая тема; канал; нормализованное время; [пост](url); `Краткое содержание` в 2–3 коротких фразах строго по payload; `Ссылки` только при наличии external_links.\n8. Не показывай Telegram-метрики, reasoning, QA-комментарии, внутренние selection_reasons и строку о необходимости уточнения классификации.\n9. В конце приложи CSV как `MEDIA:/absolute/path`.\n\nФормат: заголовок, статистика, пункты, затем `MEDIA:...`.\nФинальный текст готов к отправке. Не добавляй служебные комментарии, мета-пояснения, внутреннюю проверку, валидацию дат или процесс отбора.",
       "skills": [],
       "skill": null,
       "model": null,
@@ -20,17 +20,17 @@
       "schedule_display": "0 15 * * *",
       "repeat": {
         "times": null,
-        "completed": 177
+        "completed": 184
       },
       "enabled": true,
       "state": "scheduled",
       "paused_at": null,
       "paused_reason": null,
       "created_at": "2026-05-27T15:43:18.595108+00:00",
-      "next_run_at": "2026-11-16T15:00:00+00:00",
-      "last_run_at": "2026-11-15T15:00:43.007801+00:00",
-      "last_status": "error",
-      "last_error": "RuntimeError: HTTP 429: The usage limit has been reached",
+      "next_run_at": "2026-11-23T15:00:00+00:00",
+      "last_run_at": "2026-11-22T15:00:33.235397+00:00",
+      "last_status": "ok",
+      "last_error": null,
       "last_delivery_error": null,
       "deliver": "origin",
       "origin": {
@@ -45,19 +45,19 @@
       "workdir": "/home/hermes/workspace/TG-API",
       "profile": null,
       "fire_claim": null,
-      "failure_streak": 2,
+      "failure_streak": 0,
       "last_dispatch": {
-        "scheduled_at": "2026-11-15T15:00:00+00:00",
-        "dispatched_at": "2026-11-15T15:00:18.045584+00:00",
-        "lateness_seconds": 18.0,
+        "scheduled_at": "2026-11-22T15:00:00+00:00",
+        "dispatched_at": "2026-11-22T15:00:16.981165+00:00",
+        "lateness_seconds": 17.0,
         "kind": "on_time"
       },
       "last_failure": {
-        "at": "2026-11-15T15:00:43.007801+00:00",
+        "at": "2026-11-19T15:00:40.360141+00:00",
         "detail": "RuntimeError: HTTP 429: The usage limit has been reached"
       },
       "canonical_completions": [
-        "451c4bbd32e04d7c85207276871978fd"
+        "abb38f7bff12433abed26eb7278616cb"
       ]
     },
     {
@@ -80,15 +80,15 @@
       "schedule_display": "55 14 * * *",
       "repeat": {
         "times": null,
-        "completed": 176
+        "completed": 183
       },
       "enabled": true,
       "state": "scheduled",
       "paused_at": null,
       "paused_reason": null,
       "created_at": "2026-05-28T14:07:14.429160+00:00",
-      "next_run_at": "2026-11-16T14:55:00+00:00",
-      "last_run_at": "2026-11-15T14:55:28.967566+00:00",
+      "next_run_at": "2026-11-23T14:55:00+00:00",
+      "last_run_at": "2026-11-22T14:55:28.967583+00:00",
       "last_status": "ok",
       "last_error": null,
       "last_delivery_error": null,
@@ -105,9 +105,9 @@
       "fire_claim": null,
       "failure_streak": 0,
       "last_dispatch": {
-        "scheduled_at": "2026-11-15T14:55:00+00:00",
-        "dispatched_at": "2026-11-15T14:55:16.155322+00:00",
-        "lateness_seconds": 16.2,
+        "scheduled_at": "2026-11-22T14:55:00+00:00",
+        "dispatched_at": "2026-11-22T14:55:16.137192+00:00",
+        "lateness_seconds": 16.1,
         "kind": "on_time"
       }
     },
@@ -131,15 +131,15 @@
       "schedule_display": "30 15 * * 0",
       "repeat": {
         "times": null,
-        "completed": 32
+        "completed": 33
       },
       "enabled": true,
       "state": "scheduled",
       "paused_at": null,
       "paused_reason": null,
       "created_at": "2026-05-28T14:07:15.436653+00:00",
-      "next_run_at": "2026-11-22T15:30:00+00:00",
-      "last_run_at": "2026-11-15T15:31:32.961572+00:00",
+      "next_run_at": "2026-11-29T15:30:00+00:00",
+      "last_run_at": "2026-11-22T15:31:28.155160+00:00",
       "last_status": "ok",
       "last_error": null,
       "last_delivery_error": null,
@@ -155,8 +155,8 @@
       "profile": null,
       "fire_claim": null,
       "last_dispatch": {
-        "scheduled_at": "2026-11-15T15:30:00+00:00",
-        "dispatched_at": "2026-11-15T15:30:16.144748+00:00",
+        "scheduled_at": "2026-11-22T15:30:00+00:00",
+        "dispatched_at": "2026-11-22T15:30:16.149944+00:00",
         "lateness_seconds": 16.1,
         "kind": "on_time"
       },
@@ -182,17 +182,17 @@
       "schedule_display": "0 17 * * 0",
       "repeat": {
         "times": null,
-        "completed": 31
+        "completed": 32
       },
       "enabled": true,
       "state": "scheduled",
       "paused_at": null,
       "paused_reason": null,
       "created_at": "2026-05-29T23:47:34.685920+00:00",
-      "next_run_at": "2026-11-22T17:00:00+00:00",
-      "last_run_at": "2026-11-15T17:00:36.245843+00:00",
-      "last_status": "error",
-      "last_error": "RuntimeError: HTTP 429: The usage limit has been reached",
+      "next_run_at": "2026-11-29T17:00:00+00:00",
+      "last_run_at": "2026-11-22T17:01:15.109915+00:00",
+      "last_status": "ok",
+      "last_error": null,
       "last_delivery_error": null,
       "deliver": "origin",
       "origin": {
@@ -210,18 +210,18 @@
       "profile": null,
       "fire_claim": null,
       "last_dispatch": {
-        "scheduled_at": "2026-11-15T17:00:00+00:00",
-        "dispatched_at": "2026-11-15T17:00:16.144846+00:00",
+        "scheduled_at": "2026-11-22T17:00:00+00:00",
+        "dispatched_at": "2026-11-22T17:00:16.145386+00:00",
         "lateness_seconds": 16.1,
         "kind": "on_time"
       },
-      "failure_streak": 1,
+      "failure_streak": 0,
       "last_failure": {
         "at": "2026-11-15T17:00:36.245843+00:00",
         "detail": "RuntimeError: HTTP 429: The usage limit has been reached"
       },
       "canonical_completions": [
-        "6ffa89b68e764ea58320693dbfe80ecc"
+        "b2eabff550a0447ab0902da281eeea31"
       ]
     },
     {
@@ -244,17 +244,17 @@
       "schedule_display": "45 6 * * 1",
       "repeat": {
         "times": 999,
-        "completed": 33
+        "completed": 34
       },
       "enabled": true,
       "state": "scheduled",
       "paused_at": null,
       "paused_reason": null,
       "created_at": "2026-06-01T06:55:18.124834+00:00",
-      "next_run_at": "2026-11-16T06:45:00+00:00",
-      "last_run_at": "2026-11-09T06:48:23.805350+00:00",
-      "last_status": "ok",
-      "last_error": null,
+      "next_run_at": "2026-11-23T06:45:00+00:00",
+      "last_run_at": "2026-11-16T06:45:35.255180+00:00",
+      "last_status": "error",
+      "last_error": "RuntimeError: HTTP 429: The usage limit has been reached",
       "last_delivery_error": null,
       "deliver": "origin",
       "origin": {
@@ -271,18 +271,18 @@
       "profile": null,
       "fire_claim": null,
       "last_dispatch": {
-        "scheduled_at": "2026-11-09T06:45:00+00:00",
-        "dispatched_at": "2026-11-09T06:45:16.139090+00:00",
-        "lateness_seconds": 16.1,
+        "scheduled_at": "2026-11-16T06:45:00+00:00",
+        "dispatched_at": "2026-11-16T06:45:16.154355+00:00",
+        "lateness_seconds": 16.2,
         "kind": "on_time"
       },
-      "failure_streak": 0,
+      "failure_streak": 1,
       "last_failure": {
-        "at": "2026-11-02T06:45:34.225939+00:00",
+        "at": "2026-11-16T06:45:35.255180+00:00",
         "detail": "RuntimeError: HTTP 429: The usage limit has been reached"
       },
       "canonical_completions": [
-        "a0ea62a4a5c84d0899efb74909baf29d"
+        "5faea25c40cb4353bef9ecc064265831"
       ]
     },
     {
@@ -305,15 +305,15 @@
       "schedule_display": "20 18 * * *",
       "repeat": {
         "times": null,
-        "completed": 166
+        "completed": 173
       },
       "enabled": true,
       "state": "scheduled",
       "paused_at": null,
       "paused_reason": null,
       "created_at": "2026-06-03T13:04:32.165457+00:00",
-      "next_run_at": "2026-11-16T18:20:00+00:00",
-      "last_run_at": "2026-11-15T18:20:29.050333+00:00",
+      "next_run_at": "2026-11-23T18:20:00+00:00",
+      "last_run_at": "2026-11-22T18:20:27.235286+00:00",
       "last_status": "ok",
       "last_error": null,
       "last_delivery_error": null,
@@ -330,8 +330,8 @@
       "fire_claim": null,
       "failure_streak": 0,
       "last_dispatch": {
-        "scheduled_at": "2026-11-15T18:20:00+00:00",
-        "dispatched_at": "2026-11-15T18:20:16.140247+00:00",
+        "scheduled_at": "2026-11-22T18:20:00+00:00",
+        "dispatched_at": "2026-11-22T18:20:16.141926+00:00",
         "lateness_seconds": 16.1,
         "kind": "on_time"
       },
@@ -360,15 +360,15 @@
       "schedule_display": "every 120m",
       "repeat": {
         "times": null,
-        "completed": 1903
+        "completed": 1987
       },
       "enabled": true,
       "state": "scheduled",
       "paused_at": null,
       "paused_reason": null,
       "created_at": "2026-06-06T23:55:03.424901+00:00",
-      "next_run_at": "2026-11-16T06:25:20.218839+00:00",
-      "last_run_at": "2026-11-16T04:25:20.218839+00:00",
+      "next_run_at": "2026-11-23T07:49:19.044588+00:00",
+      "last_run_at": "2026-11-23T05:49:19.044588+00:00",
       "last_status": "ok",
       "last_error": null,
       "last_delivery_error": null,
@@ -385,9 +385,9 @@
       "fire_claim": null,
       "failure_streak": 0,
       "last_dispatch": {
-        "scheduled_at": "2026-11-16T04:24:21.806821+00:00",
-        "dispatched_at": "2026-11-16T04:25:16.144255+00:00",
-        "lateness_seconds": 54.3,
+        "scheduled_at": "2026-11-23T05:48:22.006590+00:00",
+        "dispatched_at": "2026-11-23T05:49:16.142283+00:00",
+        "lateness_seconds": 54.1,
         "kind": "on_time"
       },
       "last_failure": {
@@ -418,17 +418,17 @@
       "schedule_display": "30 4 * * *",
       "repeat": {
         "times": null,
-        "completed": 295
+        "completed": 302
       },
       "enabled": true,
       "state": "scheduled",
       "paused_at": null,
       "paused_reason": null,
       "created_at": "2026-06-09T08:53:20.923608+00:00",
-      "next_run_at": "2026-11-17T04:30:00+00:00",
-      "last_run_at": "2026-11-16T04:30:36.238631+00:00",
-      "last_status": "error",
-      "last_error": "RuntimeError: HTTP 429: The usage limit has been reached",
+      "next_run_at": "2026-11-24T04:30:00+00:00",
+      "last_run_at": "2026-11-23T04:30:35.927621+00:00",
+      "last_status": "ok",
+      "last_error": null,
       "last_delivery_error": null,
       "deliver": "origin",
       "origin": {
@@ -443,19 +443,19 @@
       "workdir": "/home/hermes/workspace",
       "profile": null,
       "fire_claim": null,
-      "failure_streak": 1,
+      "failure_streak": 0,
       "last_dispatch": {
-        "scheduled_at": "2026-11-16T04:30:00+00:00",
-        "dispatched_at": "2026-11-16T04:30:16.147733+00:00",
+        "scheduled_at": "2026-11-23T04:30:00+00:00",
+        "dispatched_at": "2026-11-23T04:30:16.131409+00:00",
         "lateness_seconds": 16.1,
         "kind": "on_time"
       },
       "last_failure": {
-        "at": "2026-11-16T04:30:36.238631+00:00",
+        "at": "2026-11-19T04:30:40.071744+00:00",
         "detail": "RuntimeError: HTTP 429: The usage limit has been reached"
       },
       "canonical_completions": [
-        "c0cbdff0992e44a7a29190cc846f26bb"
+        "f45c9f3fe4a24e06821033cc0bd44bc0"
       ]
     },
     {
@@ -478,17 +478,17 @@
       "schedule_display": "35 4 * * *",
       "repeat": {
         "times": null,
-        "completed": 154
+        "completed": 161
       },
       "enabled": true,
       "state": "scheduled",
       "paused_at": null,
       "paused_reason": null,
       "created_at": "2026-06-14T19:58:38.653901+00:00",
-      "next_run_at": "2026-11-17T04:35:00+00:00",
-      "last_run_at": "2026-11-16T04:35:33.186377+00:00",
-      "last_status": "error",
-      "last_error": "RuntimeError: HTTP 429: The usage limit has been reached",
+      "next_run_at": "2026-11-24T04:35:00+00:00",
+      "last_run_at": "2026-11-23T04:36:32.179328+00:00",
+      "last_status": "ok",
+      "last_error": null,
       "last_delivery_error": null,
       "deliver": "local",
       "origin": {
@@ -500,18 +500,18 @@
       "enabled_toolsets": null,
       "workdir": "/home/hermes/workspace",
       "fire_claim": null,
-      "failure_streak": 1,
+      "failure_streak": 0,
       "last_dispatch": {
-        "scheduled_at": "2026-11-16T04:35:00+00:00",
-        "dispatched_at": "2026-11-16T04:35:16.138943+00:00",
+        "scheduled_at": "2026-11-23T04:35:00+00:00",
+        "dispatched_at": "2026-11-23T04:35:16.141612+00:00",
         "lateness_seconds": 16.1,
         "kind": "on_time"
       },
       "canonical_completions": [
-        "40a5c88d860948829ee9d6e752865a58"
+        "476e17ea83d94635a2952c623d35a11c"
       ],
       "last_failure": {
-        "at": "2026-11-16T04:35:33.186377+00:00",
+        "at": "2026-11-19T04:35:33.398382+00:00",
         "detail": "RuntimeError: HTTP 429: The usage limit has been reached"
       }
     },
@@ -535,15 +535,15 @@
       "schedule_display": "5 5 * * 0",
       "repeat": {
         "times": null,
-        "completed": 22
+        "completed": 23
       },
       "enabled": true,
       "state": "scheduled",
       "paused_at": null,
       "paused_reason": null,
       "created_at": "2026-06-14T19:58:39.664902+00:00",
-      "next_run_at": "2026-11-22T05:05:00+00:00",
-      "last_run_at": "2026-11-15T05:10:39.455520+00:00",
+      "next_run_at": "2026-11-29T05:05:00+00:00",
+      "last_run_at": "2026-11-22T05:09:16.958286+00:00",
       "last_status": "ok",
       "last_error": null,
       "last_delivery_error": null,
@@ -559,13 +559,13 @@
       "fire_claim": null,
       "failure_streak": 0,
       "last_dispatch": {
-        "scheduled_at": "2026-11-15T05:05:00+00:00",
-        "dispatched_at": "2026-11-15T05:05:16.132307+00:00",
+        "scheduled_at": "2026-11-22T05:05:00+00:00",
+        "dispatched_at": "2026-11-22T05:05:16.144812+00:00",
         "lateness_seconds": 16.1,
         "kind": "on_time"
       },
       "canonical_completions": [
-        "9c086c74f87f4677aba2ef6cb90cc033"
+        "bccb682227b749a6902cb169ce4418d7"
       ]
     },
     {
@@ -588,15 +588,15 @@
       "schedule_display": "0 6 * * 1",
       "repeat": {
         "times": null,
-        "completed": 23
+        "completed": 24
       },
       "enabled": true,
       "state": "scheduled",
       "paused_at": null,
       "paused_reason": null,
       "created_at": "2026-06-17T19:26:57.855186+00:00",
-      "next_run_at": "2026-11-23T06:00:00+00:00",
-      "last_run_at": "2026-11-09T06:00:25.310661+00:00",
+      "next_run_at": "2026-11-30T06:00:00+00:00",
+      "last_run_at": "2026-11-16T06:00:26.179127+00:00",
       "last_status": "ok",
       "last_error": null,
       "last_delivery_error": null,
@@ -610,12 +610,12 @@
       "enabled_toolsets": null,
       "workdir": null,
       "fire_claim": {
-        "at": "2026-11-16T06:00:20.139500+00:00",
-        "by": "server-oig0ig:1272718:4d91db78174b46d29e7d9442b00f34a1"
+        "at": "2026-11-23T06:00:19.360488+00:00",
+        "by": "server-oig0ig:1272718:301ec51ecd5f43649cef0e7a7c786928"
       },
       "last_dispatch": {
-        "scheduled_at": "2026-11-16T06:00:00+00:00",
-        "dispatched_at": "2026-11-16T06:00:16.142338+00:00",
+        "scheduled_at": "2026-11-23T06:00:00+00:00",
+        "dispatched_at": "2026-11-23T06:00:16.144930+00:00",
         "lateness_seconds": 16.1,
         "kind": "on_time"
       },
@@ -650,20 +650,20 @@
       "schedule_display": "45 3 * * 1",
       "repeat": {
         "times": null,
-        "completed": 10
+        "completed": 11
       },
       "enabled": true,
       "state": "scheduled",
       "paused_at": null,
       "paused_reason": null,
       "created_at": "2026-09-11T06:03:08.870344+00:00",
-      "next_run_at": "2026-11-23T03:45:00+00:00",
-      "last_run_at": "2026-11-16T03:45:36.827206+00:00",
-      "last_status": "error",
-      "last_error": "RuntimeError: HTTP 429: The usage limit has been reached",
+      "next_run_at": "2026-11-30T03:45:00+00:00",
+      "last_run_at": "2026-11-23T03:49:07.215351+00:00",
+      "last_status": "ok",
+      "last_error": null,
       "last_delivery_error": null,
       "last_delivery_unverified": null,
-      "failure_streak": 1,
+      "failure_streak": 0,
       "deliver": "local",
       "origin": {
         "platform": "telegram",
@@ -680,14 +680,14 @@
       "workdir": "/home/hermes/workspace",
       "failure_deliver": "local",
       "last_dispatch": {
-        "scheduled_at": "2026-11-16T03:45:00+00:00",
-        "dispatched_at": "2026-11-16T03:45:16.146218+00:00",
+        "scheduled_at": "2026-11-23T03:45:00+00:00",
+        "dispatched_at": "2026-11-23T03:45:16.131435+00:00",
         "lateness_seconds": 16.1,
         "kind": "on_time"
       },
       "fire_claim": null,
       "canonical_completions": [
-        "49a5ba1f518f4969ba758a2ae80e07b6"
+        "65100ba8167f4cc281dcdea9a1b9d756"
       ],
       "last_failure": {
         "at": "2026-11-16T03:45:36.827206+00:00",
@@ -695,5 +695,5 @@
       }
     }
   ],
-  "updated_at": "2026-11-16T06:00:20.140759+00:00"
+  "updated_at": "2026-11-23T06:00:19.361908+00:00"
 }

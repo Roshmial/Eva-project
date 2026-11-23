@@ -1,5 +1,5 @@
 model:
-  default: "gpt-5.6-sol-900k"
+  default: "gpt-6.2-sol"
   provider: "openai-codex"
   fallback_providers: '["openai-codex"]'
   fallback_models: '["gemma-4-26b-a4b-it", "gpt-5.4"]'

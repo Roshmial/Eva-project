@@ -636,12 +636,23 @@ def write_csv(rows: Sequence[Dict[str, Any]], out_path: Path) -> Path:
     return out_path
 
 
-def build_digest_payload(summary_path: Path, config_name: str = "daily", profile_name: str = "profile_1") -> Dict[str, Any]:
+def digest_candidates(ranked_rows):
+    return [{
+        "канал": row["канал"], "id": row["_id"], "дата-время": row["дата-время"],
+        "ссылка": row["ссылка"], "краткое содержание": row["краткое содержание"],
+        "саммари": row["саммари"], "тип поста": row["тип поста"], "score": row["_score"],
+        "selection_reasons": row["_selection_reasons"], "external_links": row["_external_links"],
+    } for row in ranked_rows[:10]]
+
+
+def build_digest_payload(summary_path: Path, config_name: str = "daily", profile_name: str = "profile_1", *, artifact_id: str = "") -> Dict[str, Any]:
     ensure_dirs()
     payload = json.loads(summary_path.read_text(encoding="utf-8"))
     rows = derive_rows(payload, config_name=config_name, profile_name=profile_name)
     sorted_rows = sorted(rows, key=lambda row: row["_score"], reverse=True)
     report_stamp = msk_now().strftime("%Y-%m-%d_%H-%M-%S")
+    if artifact_id:
+        report_stamp += f"_{artifact_id}"
     csv_path = CACHE_DOCS_DIR / f"telegram_it_consulting_processed_{report_stamp}.csv"
     report_path = CACHE_DOCS_DIR / f"telegram_it_consulting_digest_payload_{report_stamp}.json"
     write_csv(rows, csv_path)
@@ -661,24 +672,21 @@ def build_digest_payload(summary_path: Path, config_name: str = "daily", profile
         "requires_review_count": sum(1 for row in rows if row["тип поста"] == "требует уточнения"),
         "csv_path": str(csv_path),
         "rows": compact_rows,
-        "top_candidates": [
-            {
-                "канал": row["канал"],
-                "id": row["_id"],
-                "дата-время": row["дата-время"],
-                "ссылка": row["ссылка"],
-                "краткое содержание": row["краткое содержание"],
-                "саммари": row["саммари"],
-                "тип поста": row["тип поста"],
-                "score": row["_score"],
-                "selection_reasons": row["_selection_reasons"],
-                "external_links": row["_external_links"],
-            }
-            for row in sorted_rows[:10]
-        ],
+        "top_candidates": digest_candidates(sorted_rows),
         "channels_counter": Counter(row["канал"] for row in rows),
         "types_counter": Counter(row["тип поста"] for row in rows),
     }
+    if "collection_by_url" in payload:
+        fresh, by_day = [], {}
+        for row in sorted_rows:
+            collected = payload["collection_by_url"][row["ссылка"]]
+            if collected == payload["current_collection"]:
+                fresh.append(row)
+            else:
+                day = parse_dt(collected).astimezone(MSK).date().isoformat()
+                by_day.setdefault(day, []).append(row)
+        report["top_candidates"] = digest_candidates(fresh)
+        report["catchup_daily_shortlists"] = {day: digest_candidates(by_day[day]) for day in sorted(by_day)}
     report_path.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
     report["payload_path"] = str(report_path)
     return report
