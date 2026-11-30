@@ -125,6 +125,7 @@ Before using phrases like `всё работает`, `добила кейсы`, 
   - live API probes;
   - full user-flow/UI validation.
 - If the user asked for all listed scenarios, do not imply completion from partial probes or one happy-path example.
+- When acceptance requires the result to work without an old workaround or through a specific mechanism, a successful user action plus simultaneous generic log activity is insufficient. Confirm the workaround was inactive for that test, or obtain evidence that ties the exact action to the intended mechanism. If neither is available, report the user result and mechanism health separately and keep that acceptance criterion open.
 - If a compaction summary or earlier prose claimed broad coverage, but current-turn evidence only proves a subset, downgrade the wording and state the remaining gap explicitly.
 
 ### 10. Verify the Same Surface the User Actually Uses

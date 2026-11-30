@@ -90,7 +90,6 @@ browser:
     loopback_host_alias: host.docker.internal
   cloud_provider: local
   use_gateway: false
-  backend: 'off'
 checkpoints:
   enabled: true
   max_snapshots: 20
@@ -471,6 +470,7 @@ approvals:
   mcp_reload_confirm: true
   destructive_slash_confirm: false
 command_allowlist:
+  - command parser limit or malformed executable payload
   - delete in root path
   - execute_code
   - recursive delete
@@ -583,7 +583,7 @@ secrets:
 paste_collapse_threshold: 5
 paste_collapse_threshold_fallback: 5
 paste_collapse_char_threshold: 2000
-_config_version: 51
+_config_version: 54
 model_aliases:
   light:
     provider: custom

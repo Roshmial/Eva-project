@@ -1,6 +1,6 @@
 ---
 name: it-tender-csv-collection
-description: Use when collecting a flat CSV of Russian IT tenders from public sources, starting with zakupki.gov.ru, with explicit unknowns and no invented fields.
+description: Use for Russian IT tenders. Verify cards and attachments.
 version: 1.0.0
 author: Hermes Agent
 license: MIT
@@ -20,7 +20,7 @@ The primary working source is `zakupki.gov.ru`, but for Misha this should be tre
 
 Default expectation for recurring tender work: perform broad cross-platform search across relevant public sources and marketplaces, not only 44-FZ / 223-FZ contours. Additional marketplaces should be included whenever they are actually reachable and key fields are publicly retrievable from the current environment.
 
-The output is a flat business-facing CSV where each row is one tender and every missing field is marked explicitly as `не указано`.
+For market monitoring, deliver a flat business-facing CSV, one row per tender, with missing fields marked `не указано`. For requests for Russian analogues, ТЗ or «состав работ», deliver verified procurement documents and their work breakdown; use the document workflow below instead of the CSV schema.
 
 ## When to Use
 
@@ -35,7 +35,14 @@ Do not use this skill when:
 - the user wants a full authenticated multi-market export pipeline;
 - the task is source-feasibility triage only rather than actual collection.
 
-## Required Output Format
+## Source documents and scope-of-work analogues
+
+1. Search by combinations of work and deliverables before filtering by platform: обследование, требования, выбор системы, проектное решение, технический проект. Use adjacent IT domains when the user allows it. Classify examples as full-chain or stage-specific.
+2. Retrieve the actual ТЗ, «Описание объекта закупки», or relevant volume of competition documents. Read the sections on work, deliverables and acceptance. Keep procurement cards without an accessible attachment as leads; title matches do not prove detailed scope. See `references/procurement-scope-documents.md` for public attachment retrieval.
+3. Extract actions, outputs, and scope boundaries per stage, with exact section pointers. Distinguish ТЗ for future implementation, technical design, and actual implementation; also distinguish selection of the solution from selection of the contractor. A methodology is supplemental evidence, never a procurement ТЗ.
+4. For Misha, lead with the closest Russian example and what to borrow from it. Deliver the original public files when retrieved, source links and a concise reusable work breakdown; label any synthesis separately and avoid claims of market standardization from a few examples. When drafting or benchmarking an IT services ТЗ and Russian precedent matters, complete this pass before relying on international frameworks.
+
+## Required CSV Output Format
 
 Final CSV columns:
 - `кто`

@@ -72,11 +72,10 @@ Generic file/export markers тоже лучше держать в policy layer, 
 ## Routing model
 
 1. Detect file intent.
-2. Resolve what content should be exported:
-   - latest answer
-   - collected rows
-   - proposal artifact
-   - summary/report
+2. Resolve the content and baseline before choosing the format: export the requested answer, rows, proposal, report, or version-specific change register. A follow-up asking for a file or leaving the format flexible does not change the requested deliverable.
+   - For Misha’s change register against a named revision, open that exact source first. For Word, use the `microsoft-office` skill’s Word reference; inspect headings and the affected passages, tables and appendices. Do not use a newer draft or the previous general checklist as the baseline.
+   - Write each actionable row as `ID → source section/paragraph (short quote if needed) → add/replace/delete/move → concrete edit or insertion → affected cross-references or verification`. Point new material to an insertion anchor. Preserve the source unless asked to edit it. Do not count unchanged material as an edit, and do not call a section-level list a full line-by-line audit unless one was performed.
+   - For technical specifications, apply `technical-specification-design` to the substance before exporting. Keep technical scope, roles, deliverables and technical acceptance in the register; flag commercial terms and contract clauses for relocation. Anchor every change in the named revision even if the user later leaves the file format open.
 3. Run deterministic export.
 4. Attach artifact metadata.
 5. Only then allow wording that the file is ready.
@@ -146,6 +145,7 @@ Local-first правило: не тащить тяжёлые внешние за
 Минимум проверки зависит от формата:
 - `CSV/XLSX`: открыть содержимое и убедиться, что в нём есть ожидаемые колонки и строки, а не пустой/служебный лист;
 - `DOCX/HTML/Markdown`: проверить, что внутри нормализованное user-facing content, а не сырой planning/service blob;
+- Для реестра изменений любой формы перечитать именно выдаваемый файл: проверить идентификаторы и число строк программно, наличие действия и адреса в исходной редакции у каждой правки, а по исходнику — выборку адресов и все критичные удаления/переносы, включая приложения. Общий перечень рекомендаций без адресов не считается реестром правок к версии;
 - `PPTX`: проверить не только число слайдов, но и содержимое slide XML / extracted text, чтобы табличные или структурные данные реально попали в презентацию.
 
 Если live contour split (`public frontend -> remote backend`), финальным доказательством считать именно public export path плюс содержательную проверку артефакта.

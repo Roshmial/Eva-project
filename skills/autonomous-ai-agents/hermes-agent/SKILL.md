@@ -855,11 +855,9 @@ hermes resume
 Version-sensitive area: verify the current runtime/tool contract before
 planning around wait semantics.
 
-In the current Hermes runtime exposed to this agent, `delegate_task`
-starts child work in the background and returns immediately; the child
-summary re-enters the conversation later as its own message. Do not poll
-or wait synchronously unless the current docs/runtime explicitly say
-otherwise. Isolated context + terminal session still apply.
+Inspect the live `delegate_task` tool description before choosing a wait strategy. Sessions that can receive a later completion message normally return a background handle immediately, then receive the summary between turns. Do not poll transcripts, files, or CI to await that summary.
+
+Cron and one-shot CLI have no later-result consumer: the call waits for its children and returns their results in the same turn. A batch can still run children in parallel. Inspect the returned child statuses and summaries before finalizing; do not expect a follow-up message. Other execution surfaces can also use inline delegation; see the [official delegation guide](https://hermes-agent.nousresearch.com/docs/user-guide/features/delegation). Isolated context and terminal sessions apply in both modes.
 
 - **Single:** `delegate_task(goal, context, toolsets)`.
 - **Batch:** `delegate_task(tasks=[{goal, ...}, ...])` runs children in
@@ -869,8 +867,7 @@ otherwise. Isolated context + terminal session still apply.
 - **Not durable.** If the parent session/turn is interrupted or closed,
   active children can be discarded. For work that must outlive the turn,
   use `cronjob` or `terminal(background=True, notify_on_complete=True)`.
-- **Practical rule:** dispatch the subagent, continue with other work,
-  and verify any claimed side effects yourself when the summary arrives.
+- **Practical rule:** in background mode, finish independent work and end the turn; in inline mode, use the result returned by the tool. In both modes, independently verify any claimed side effects.
 
 Config: `delegation.*` in `config.yaml`.
 

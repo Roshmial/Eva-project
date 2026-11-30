@@ -20,15 +20,15 @@
       "schedule_display": "0 15 * * *",
       "repeat": {
         "times": null,
-        "completed": 184
+        "completed": 191
       },
       "enabled": true,
       "state": "scheduled",
       "paused_at": null,
       "paused_reason": null,
       "created_at": "2026-05-27T15:43:18.595108+00:00",
-      "next_run_at": "2026-11-23T15:00:00+00:00",
-      "last_run_at": "2026-11-22T15:00:33.235397+00:00",
+      "next_run_at": "2026-11-30T15:00:00+00:00",
+      "last_run_at": "2026-11-29T15:00:14.946452+00:00",
       "last_status": "ok",
       "last_error": null,
       "last_delivery_error": null,
@@ -47,9 +47,9 @@
       "fire_claim": null,
       "failure_streak": 0,
       "last_dispatch": {
-        "scheduled_at": "2026-11-22T15:00:00+00:00",
-        "dispatched_at": "2026-11-22T15:00:16.981165+00:00",
-        "lateness_seconds": 17.0,
+        "scheduled_at": "2026-11-29T15:00:00+00:00",
+        "dispatched_at": "2026-11-29T15:00:03.341820+00:00",
+        "lateness_seconds": 3.3,
         "kind": "on_time"
       },
       "last_failure": {
@@ -57,7 +57,7 @@
         "detail": "RuntimeError: HTTP 429: The usage limit has been reached"
       },
       "canonical_completions": [
-        "abb38f7bff12433abed26eb7278616cb"
+        "88d3be461c784070bcc2fa04e2c01ca5"
       ]
     },
     {
@@ -80,15 +80,15 @@
       "schedule_display": "55 14 * * *",
       "repeat": {
         "times": null,
-        "completed": 183
+        "completed": 190
       },
       "enabled": true,
       "state": "scheduled",
       "paused_at": null,
       "paused_reason": null,
       "created_at": "2026-05-28T14:07:14.429160+00:00",
-      "next_run_at": "2026-11-23T14:55:00+00:00",
-      "last_run_at": "2026-11-22T14:55:28.967583+00:00",
+      "next_run_at": "2026-11-30T14:55:00+00:00",
+      "last_run_at": "2026-11-29T14:55:14.863321+00:00",
       "last_status": "ok",
       "last_error": null,
       "last_delivery_error": null,
@@ -105,9 +105,9 @@
       "fire_claim": null,
       "failure_streak": 0,
       "last_dispatch": {
-        "scheduled_at": "2026-11-22T14:55:00+00:00",
-        "dispatched_at": "2026-11-22T14:55:16.137192+00:00",
-        "lateness_seconds": 16.1,
+        "scheduled_at": "2026-11-29T14:55:00+00:00",
+        "dispatched_at": "2026-11-29T14:55:03.340554+00:00",
+        "lateness_seconds": 3.3,
         "kind": "on_time"
       }
     },
@@ -131,15 +131,15 @@
       "schedule_display": "30 15 * * 0",
       "repeat": {
         "times": null,
-        "completed": 33
+        "completed": 34
       },
       "enabled": true,
       "state": "scheduled",
       "paused_at": null,
       "paused_reason": null,
       "created_at": "2026-05-28T14:07:15.436653+00:00",
-      "next_run_at": "2026-11-29T15:30:00+00:00",
-      "last_run_at": "2026-11-22T15:31:28.155160+00:00",
+      "next_run_at": "2026-12-06T15:30:00+00:00",
+      "last_run_at": "2026-11-29T15:31:34.017951+00:00",
       "last_status": "ok",
       "last_error": null,
       "last_delivery_error": null,
@@ -155,9 +155,9 @@
       "profile": null,
       "fire_claim": null,
       "last_dispatch": {
-        "scheduled_at": "2026-11-22T15:30:00+00:00",
-        "dispatched_at": "2026-11-22T15:30:16.149944+00:00",
-        "lateness_seconds": 16.1,
+        "scheduled_at": "2026-11-29T15:30:00+00:00",
+        "dispatched_at": "2026-11-29T15:30:03.349662+00:00",
+        "lateness_seconds": 3.3,
         "kind": "on_time"
       },
       "failure_streak": 0
@@ -182,15 +182,15 @@
       "schedule_display": "0 17 * * 0",
       "repeat": {
         "times": null,
-        "completed": 32
+        "completed": 33
       },
       "enabled": true,
       "state": "scheduled",
       "paused_at": null,
       "paused_reason": null,
       "created_at": "2026-05-29T23:47:34.685920+00:00",
-      "next_run_at": "2026-11-29T17:00:00+00:00",
-      "last_run_at": "2026-11-22T17:01:15.109915+00:00",
+      "next_run_at": "2026-12-06T17:00:00+00:00",
+      "last_run_at": "2026-11-29T17:01:22.301198+00:00",
       "last_status": "ok",
       "last_error": null,
       "last_delivery_error": null,
@@ -210,9 +210,9 @@
       "profile": null,
       "fire_claim": null,
       "last_dispatch": {
-        "scheduled_at": "2026-11-22T17:00:00+00:00",
-        "dispatched_at": "2026-11-22T17:00:16.145386+00:00",
-        "lateness_seconds": 16.1,
+        "scheduled_at": "2026-11-29T17:00:00+00:00",
+        "dispatched_at": "2026-11-29T17:00:03.769691+00:00",
+        "lateness_seconds": 3.8,
         "kind": "on_time"
       },
       "failure_streak": 0,
@@ -221,7 +221,7 @@
         "detail": "RuntimeError: HTTP 429: The usage limit has been reached"
       },
       "canonical_completions": [
-        "b2eabff550a0447ab0902da281eeea31"
+        "f79d1e7c328c4ca3bed060dccb741c0f"
       ]
     },
     {
@@ -244,17 +244,17 @@
       "schedule_display": "45 6 * * 1",
       "repeat": {
         "times": 999,
-        "completed": 34
+        "completed": 35
       },
       "enabled": true,
       "state": "scheduled",
       "paused_at": null,
       "paused_reason": null,
       "created_at": "2026-06-01T06:55:18.124834+00:00",
-      "next_run_at": "2026-11-23T06:45:00+00:00",
-      "last_run_at": "2026-11-16T06:45:35.255180+00:00",
-      "last_status": "error",
-      "last_error": "RuntimeError: HTTP 429: The usage limit has been reached",
+      "next_run_at": "2026-11-30T06:45:00+00:00",
+      "last_run_at": "2026-11-23T06:51:21.202549+00:00",
+      "last_status": "ok",
+      "last_error": null,
       "last_delivery_error": null,
       "deliver": "origin",
       "origin": {
@@ -271,18 +271,18 @@
       "profile": null,
       "fire_claim": null,
       "last_dispatch": {
-        "scheduled_at": "2026-11-16T06:45:00+00:00",
-        "dispatched_at": "2026-11-16T06:45:16.154355+00:00",
-        "lateness_seconds": 16.2,
+        "scheduled_at": "2026-11-23T06:45:00+00:00",
+        "dispatched_at": "2026-11-23T06:45:16.133627+00:00",
+        "lateness_seconds": 16.1,
         "kind": "on_time"
       },
-      "failure_streak": 1,
+      "failure_streak": 0,
       "last_failure": {
         "at": "2026-11-16T06:45:35.255180+00:00",
         "detail": "RuntimeError: HTTP 429: The usage limit has been reached"
       },
       "canonical_completions": [
-        "5faea25c40cb4353bef9ecc064265831"
+        "12007b6c7ec14a2fa028393f4e47cd36"
       ]
     },
     {
@@ -305,15 +305,15 @@
       "schedule_display": "20 18 * * *",
       "repeat": {
         "times": null,
-        "completed": 173
+        "completed": 180
       },
       "enabled": true,
       "state": "scheduled",
       "paused_at": null,
       "paused_reason": null,
       "created_at": "2026-06-03T13:04:32.165457+00:00",
-      "next_run_at": "2026-11-23T18:20:00+00:00",
-      "last_run_at": "2026-11-22T18:20:27.235286+00:00",
+      "next_run_at": "2026-11-30T18:20:00+00:00",
+      "last_run_at": "2026-11-29T18:42:39.400667+00:00",
       "last_status": "ok",
       "last_error": null,
       "last_delivery_error": null,
@@ -330,9 +330,9 @@
       "fire_claim": null,
       "failure_streak": 0,
       "last_dispatch": {
-        "scheduled_at": "2026-11-22T18:20:00+00:00",
-        "dispatched_at": "2026-11-22T18:20:16.141926+00:00",
-        "lateness_seconds": 16.1,
+        "scheduled_at": "2026-11-29T18:20:00+00:00",
+        "dispatched_at": "2026-11-29T18:20:03.775506+00:00",
+        "lateness_seconds": 3.8,
         "kind": "on_time"
       },
       "last_failure": {
@@ -360,15 +360,15 @@
       "schedule_display": "every 120m",
       "repeat": {
         "times": null,
-        "completed": 1987
+        "completed": 2070
       },
       "enabled": true,
       "state": "scheduled",
       "paused_at": null,
       "paused_reason": null,
       "created_at": "2026-06-06T23:55:03.424901+00:00",
-      "next_run_at": "2026-11-23T07:49:19.044588+00:00",
-      "last_run_at": "2026-11-23T05:49:19.044588+00:00",
+      "next_run_at": "2026-11-30T07:12:07.299017+00:00",
+      "last_run_at": "2026-11-30T05:12:07.299017+00:00",
       "last_status": "ok",
       "last_error": null,
       "last_delivery_error": null,
@@ -385,9 +385,9 @@
       "fire_claim": null,
       "failure_streak": 0,
       "last_dispatch": {
-        "scheduled_at": "2026-11-23T05:48:22.006590+00:00",
-        "dispatched_at": "2026-11-23T05:49:16.142283+00:00",
-        "lateness_seconds": 54.1,
+        "scheduled_at": "2026-11-30T05:11:11.034817+00:00",
+        "dispatched_at": "2026-11-30T05:12:03.345787+00:00",
+        "lateness_seconds": 52.3,
         "kind": "on_time"
       },
       "last_failure": {
@@ -418,15 +418,15 @@
       "schedule_display": "30 4 * * *",
       "repeat": {
         "times": null,
-        "completed": 302
+        "completed": 309
       },
       "enabled": true,
       "state": "scheduled",
       "paused_at": null,
       "paused_reason": null,
       "created_at": "2026-06-09T08:53:20.923608+00:00",
-      "next_run_at": "2026-11-24T04:30:00+00:00",
-      "last_run_at": "2026-11-23T04:30:35.927621+00:00",
+      "next_run_at": "2026-12-01T04:30:00+00:00",
+      "last_run_at": "2026-11-30T04:30:19.859904+00:00",
       "last_status": "ok",
       "last_error": null,
       "last_delivery_error": null,
@@ -445,9 +445,9 @@
       "fire_claim": null,
       "failure_streak": 0,
       "last_dispatch": {
-        "scheduled_at": "2026-11-23T04:30:00+00:00",
-        "dispatched_at": "2026-11-23T04:30:16.131409+00:00",
-        "lateness_seconds": 16.1,
+        "scheduled_at": "2026-11-30T04:30:00+00:00",
+        "dispatched_at": "2026-11-30T04:30:03.722254+00:00",
+        "lateness_seconds": 3.7,
         "kind": "on_time"
       },
       "last_failure": {
@@ -455,7 +455,7 @@
         "detail": "RuntimeError: HTTP 429: The usage limit has been reached"
       },
       "canonical_completions": [
-        "f45c9f3fe4a24e06821033cc0bd44bc0"
+        "36603e53f4da47f09a8b6ff4f26cfaa2"
       ]
     },
     {
@@ -478,15 +478,15 @@
       "schedule_display": "35 4 * * *",
       "repeat": {
         "times": null,
-        "completed": 161
+        "completed": 168
       },
       "enabled": true,
       "state": "scheduled",
       "paused_at": null,
       "paused_reason": null,
       "created_at": "2026-06-14T19:58:38.653901+00:00",
-      "next_run_at": "2026-11-24T04:35:00+00:00",
-      "last_run_at": "2026-11-23T04:36:32.179328+00:00",
+      "next_run_at": "2026-12-01T04:35:00+00:00",
+      "last_run_at": "2026-11-30T04:36:07.981083+00:00",
       "last_status": "ok",
       "last_error": null,
       "last_delivery_error": null,
@@ -502,13 +502,13 @@
       "fire_claim": null,
       "failure_streak": 0,
       "last_dispatch": {
-        "scheduled_at": "2026-11-23T04:35:00+00:00",
-        "dispatched_at": "2026-11-23T04:35:16.141612+00:00",
-        "lateness_seconds": 16.1,
+        "scheduled_at": "2026-11-30T04:35:00+00:00",
+        "dispatched_at": "2026-11-30T04:35:03.798256+00:00",
+        "lateness_seconds": 3.8,
         "kind": "on_time"
       },
       "canonical_completions": [
-        "476e17ea83d94635a2952c623d35a11c"
+        "9f17515729e54b8d939c79b20bf8b10c"
       ],
       "last_failure": {
         "at": "2026-11-19T04:35:33.398382+00:00",
@@ -535,15 +535,15 @@
       "schedule_display": "5 5 * * 0",
       "repeat": {
         "times": null,
-        "completed": 23
+        "completed": 24
       },
       "enabled": true,
       "state": "scheduled",
       "paused_at": null,
       "paused_reason": null,
       "created_at": "2026-06-14T19:58:39.664902+00:00",
-      "next_run_at": "2026-11-29T05:05:00+00:00",
-      "last_run_at": "2026-11-22T05:09:16.958286+00:00",
+      "next_run_at": "2026-12-06T05:05:00+00:00",
+      "last_run_at": "2026-11-29T05:11:50.898568+00:00",
       "last_status": "ok",
       "last_error": null,
       "last_delivery_error": null,
@@ -559,13 +559,13 @@
       "fire_claim": null,
       "failure_streak": 0,
       "last_dispatch": {
-        "scheduled_at": "2026-11-22T05:05:00+00:00",
-        "dispatched_at": "2026-11-22T05:05:16.144812+00:00",
-        "lateness_seconds": 16.1,
+        "scheduled_at": "2026-11-29T05:05:00+00:00",
+        "dispatched_at": "2026-11-29T05:05:03.358118+00:00",
+        "lateness_seconds": 3.4,
         "kind": "on_time"
       },
       "canonical_completions": [
-        "bccb682227b749a6902cb169ce4418d7"
+        "23fdfdf1ffb54a4e9cc88c3e7d1e5c54"
       ]
     },
     {
@@ -588,15 +588,15 @@
       "schedule_display": "0 6 * * 1",
       "repeat": {
         "times": null,
-        "completed": 24
+        "completed": 25
       },
       "enabled": true,
       "state": "scheduled",
       "paused_at": null,
       "paused_reason": null,
       "created_at": "2026-06-17T19:26:57.855186+00:00",
-      "next_run_at": "2026-11-30T06:00:00+00:00",
-      "last_run_at": "2026-11-16T06:00:26.179127+00:00",
+      "next_run_at": "2026-12-07T06:00:00+00:00",
+      "last_run_at": "2026-11-23T06:00:24.470448+00:00",
       "last_status": "ok",
       "last_error": null,
       "last_delivery_error": null,
@@ -610,13 +610,13 @@
       "enabled_toolsets": null,
       "workdir": null,
       "fire_claim": {
-        "at": "2026-11-23T06:00:19.360488+00:00",
-        "by": "server-oig0ig:1272718:301ec51ecd5f43649cef0e7a7c786928"
+        "at": "2026-11-30T06:00:09.902774+00:00",
+        "by": "server-oig0ig:2565013:160150dd0b204848bec2d9b3f010e753"
       },
       "last_dispatch": {
-        "scheduled_at": "2026-11-23T06:00:00+00:00",
-        "dispatched_at": "2026-11-23T06:00:16.144930+00:00",
-        "lateness_seconds": 16.1,
+        "scheduled_at": "2026-11-30T06:00:00+00:00",
+        "dispatched_at": "2026-11-30T06:00:03.354147+00:00",
+        "lateness_seconds": 3.4,
         "kind": "on_time"
       },
       "failure_streak": 0
@@ -650,15 +650,15 @@
       "schedule_display": "45 3 * * 1",
       "repeat": {
         "times": null,
-        "completed": 11
+        "completed": 12
       },
       "enabled": true,
       "state": "scheduled",
       "paused_at": null,
       "paused_reason": null,
       "created_at": "2026-09-11T06:03:08.870344+00:00",
-      "next_run_at": "2026-11-30T03:45:00+00:00",
-      "last_run_at": "2026-11-23T03:49:07.215351+00:00",
+      "next_run_at": "2026-12-07T03:45:00+00:00",
+      "last_run_at": "2026-11-30T03:47:41.314163+00:00",
       "last_status": "ok",
       "last_error": null,
       "last_delivery_error": null,
@@ -680,14 +680,14 @@
       "workdir": "/home/hermes/workspace",
       "failure_deliver": "local",
       "last_dispatch": {
-        "scheduled_at": "2026-11-23T03:45:00+00:00",
-        "dispatched_at": "2026-11-23T03:45:16.131435+00:00",
-        "lateness_seconds": 16.1,
+        "scheduled_at": "2026-11-30T03:45:00+00:00",
+        "dispatched_at": "2026-11-30T03:45:03.342880+00:00",
+        "lateness_seconds": 3.3,
         "kind": "on_time"
       },
       "fire_claim": null,
       "canonical_completions": [
-        "65100ba8167f4cc281dcdea9a1b9d756"
+        "dcb8f7c375d64137a0e36ff68fe3f163"
       ],
       "last_failure": {
         "at": "2026-11-16T03:45:36.827206+00:00",
@@ -695,5 +695,5 @@
       }
     }
   ],
-  "updated_at": "2026-11-23T06:00:19.361908+00:00"
+  "updated_at": "2026-11-30T06:00:09.903909+00:00"
 }
