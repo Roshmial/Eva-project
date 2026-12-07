@@ -302,7 +302,7 @@ dashboard:
     session_ttl_seconds: 0
   public_url: ''
 privacy:
-  redact_pii: false
+  redact_pii: true
 tts:
   provider: edge
   edge:
@@ -667,3 +667,34 @@ image_gen:
   provider: openai-codex
   use_gateway: false
   model: gpt-image-2-medium
+plugins:
+  enabled:
+    - agent-run-debugger
+    - claim-by-claim-fact-checker
+    - completion-proof
+    - ru-editorial-pass
+  disabled: []
+  entries:
+    completion-proof:
+      settings:
+        checks:
+          - id: gamma-rsm-ai-pptx
+            workspace: /home/hermes/.local/share/hermes-pptx-qa/rsm-ai
+            argv:
+              - /home/hermes/.local/share/hermes-pptx-qa/venv/bin/python
+              - -I
+              - qa_gamma_export.py
+              - rsm-ai-gamma-v4.pptx
+              - --slides
+              - '16'
+              - --must
+              - Инструмент повышения эффективности
+              - --forbid
+              - СЛУЖЕБНО|НЕ ВЫВОДИТЬ
+            source_globs:
+              - rsm-ai-gamma-v4.pptx
+              - qa_gamma_export.py
+            timeout_seconds: 30
+            proves: 16 slides, 16:9, required subtitle, no service markers or out-of-bounds top-level shapes
+    ru-editorial-pass:
+      allow_tool_override: false

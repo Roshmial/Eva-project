@@ -27,7 +27,7 @@ For this class of task, the correct order is:
 2. name the defect class with evidence;
 3. only then change the spec, rubric, or runtime pipeline.
 
-If the user asked for analysis, give a real evaluation of the produced text first. Do not answer with a loose list of hypotheses about the system before evaluating the artifact itself.
+If the user asked for analysis, give a real evaluation of the produced text first. Separate lexical lint, semantic editorial review, and contextual suitability: a clean linter score does not prove that the prose is natural or that a recommendation belongs in this digest. For a runtime rollout, trace the actual scheduled generator to the rules it loads. Test a representative draft without sending a duplicate, and distinguish that result from a verified scheduled run and delivery.
 
 ## What counts as a bad digest
 
@@ -75,7 +75,7 @@ Reject classes:
 - tidying a bag, desk, shelf, tab, or file only to fill the message;
 - vague administrative commands such as «одним взглядом проверить» or «оставить опору на завтра».
 
-A supporting line is acceptable only when it is independently worth receiving: a current concrete event, a context-relevant route, or a named resource with a direct link and a clear reason to use it.
+A supporting line is acceptable only when it is independently worth receiving: a current concrete event, a context-relevant route, or a named resource with a direct link and a clear reason to use it today. A specific tool, action, and acceptance test establish usability; require a separate verified same-day trigger to establish relevance. Omit a usable but ungrounded tip rather than polishing it.
 
 ## Evaluation rubric
 
@@ -117,6 +117,8 @@ Normalize weather descriptions into idiomatic Russian before release. Reject lit
 Make reject rules deterministic where the pipeline has a candidate registry: filter invalid classes before selection, rather than asking the final writer to notice them. If the remaining pool cannot produce a worthy supporting line, fail the selection step or omit that line when the format permits; never silently fall back to a banned pseudo-recommendation.
 
 A candidate selector must return no candidate when fresh inventory is exhausted. Never rank a repeated item as a fallback merely to satisfy a fixed output shape; the delivery contract must permit a shorter message or `[SILENT]`.
+
+At final review, treat preflight flags such as `main_fresh` and `small_fresh` as evidence of non-repetition only. For each preselected recommendation, identify the verified fact in the supplied context that makes the advice relevant to the recipient today. The recommendation's own wording, a calendar date, or unrelated weather cannot establish that fact. If there is no such evidence, omit the recommendation even when the flag is true. Do not rewrite or replace a rejected preselected line. Use the permitted shorter format or `[SILENT]` if an empty recommendation set requires silence.
 
 ### Renewable advice inventory
 For recurring daily advice, maintain a finite, curated candidate pool rather than substituting city events or a generic web scout when advice inventory runs low. Keep the sent-item ledger separate from the candidate pool: the ledger blocks repeats, while the pool supplies the next advice.

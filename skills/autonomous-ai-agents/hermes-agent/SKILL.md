@@ -62,7 +62,7 @@ Recommended verification order:
 
 2. Then read the official docs page for the same surface.
    - Prefer a raw HTTP fetch from `terminal` (`python requests`, `curl`) when you need exact current docs text.
-   - Use `browser_navigate` / `browser_snapshot` when the docs page is dynamic or you need to inspect rendered navigation.
+   - For dynamic docs, use `browser_exec`: call `new_tab(url)`, then `wait_for_load()` and inspect the rendered page with `page_info()` or `js(...)`. The former `browser_navigate` and `browser_snapshot` tools are no longer available on current builds.
 
 3. If `web_extract` fails because the environment uses a search-only backend such as `ddgs`, do not keep retrying extraction on docs URLs.
    - Pivot immediately to `terminal` + HTTP fetch or to browser tools.
@@ -72,7 +72,7 @@ Recommended verification order:
    - Tool enable/disable changes usually require a fresh session (`/reset` in chat, relaunch in CLI).
    - Gateway/runtime changes often require restart.
    - Cron fixes should be checked with `hermes cron status` and then `hermes cron tick` when immediate verification matters.
-   - Browser availability requires one real `browser_navigate`/session-launch probe; `hermes doctor` or `hermes tools list` only confirm registration and static dependencies. If launch fails before DevTools (for example a missing shared library), treat it as a runtime dependency gap and do not alter browser-provider configuration until the host dependency is repaired.
+   - Browser availability requires a real `browser_exec` navigation and a read of the target page; `hermes doctor` or `hermes tools list` cannot prove either. If local Chromium fails to launch before DevTools (for example a missing shared library), treat it as a runtime dependency gap and do not alter browser-provider configuration until the host dependency is repaired. An HTTP fetch can verify the docs page separately, but cannot verify the browser.
 
 This sequence is high leverage because many Hermes troubleshooting mistakes come from checking only one surface: only docs, only stale skill text, or only guessed CLI behavior.
 
@@ -560,7 +560,7 @@ Profile path rule:
 - the special `default` profile lives directly at `~/.hermes`;
 - only named profiles live under `~/.hermes/profiles/<name>/` with the same layout.
 
-Before reading or changing profile-owned files, run `hermes profile show <name>` and use the reported `Path`; never construct `~/.hermes/profiles/default` by analogy.
+Before reading or changing profile-owned files, run `hermes profile show <name>` and use the reported `Path`; never construct `~/.hermes/profiles/default` by analogy. After an isolated smoke test, verify `hermes config path` before installing or configuring anything: the terminal persists `export HERMES_HOME` across calls. Set it for the individual sandboxed command or in a subshell; for live writes explicitly set it to the verified profile path or unset the sandbox override. Read back the live plugin list and check the reported install location.
 
 ### Config Sections
 
@@ -651,7 +651,7 @@ Enable/disable via `hermes tools` (interactive) or `hermes tools enable/disable 
 
 Full enumeration lives in `toolsets.py` as the `TOOLSETS` dict; `_HERMES_CORE_TOOLS` is the default bundle most platforms inherit from.
 
-Tool changes take effect on `/reset` (new session). They do NOT apply mid-conversation to preserve prompt caching.
+Tool changes take effect on `/reset` (new session). They do NOT apply mid-conversation to preserve prompt caching. For a profile-local deterministic final-text editor, register `transform_llm_output`, return `None` when unchanged, and verify both a real one-shot transformation and the `gateway_transforms` hot-reload result. Avoid `hold_stream=True` for cosmetic cleanup: it suppresses interim commentary profile-wide. Keep semantic editing in concise authoring instructions and avoid new inference per ordinary reply.
 
 ---
 
@@ -1075,6 +1075,8 @@ Check logs first:
 ```bash
 hermes logs gateway --level WARNING --since 1h
 ```
+
+For a broader diagnostic bundle in a local audit or unattended cron, use `hermes debug share --local` (optionally with `--lines N`). It prints the report locally without uploading and includes log excerpts with secret redaction enabled by default; redact or filter further before sharing. Bare `hermes debug share` uploads an allowlisted summary, and `--nous` uploads a bundle with logs. Use either upload mode only with explicit authorization.
 
 Prefer the built-in log viewer over raw `grep` when the CLI is available:
 - `hermes logs gateway -n 100` for the latest gateway lines;

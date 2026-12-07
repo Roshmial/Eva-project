@@ -33,7 +33,7 @@ Follow this loop every time:
 
 1. Generate several draft candidates, not just one. Minimum: 3 candidates with different rhythm or recommendation mix.
 2. Make at least one candidate that tries a live content recommendation when appropriate: video, music, article, event, or route.
-3. Review each candidate as a strict editor for user-facing Telegram text.
+3. Review candidates against the profile’s 37-point editorial checklist in SOUL.md. In particular, turn noun chains into direct actions, remove repeated conclusions, and reject stock rubrics and advice that could have been sent any day. Reread the selected text after edits. If there is no verified same-day reason for a tip, omit it instead of polishing it.
 4. If a candidate does not pass, rewrite it and review again.
 5. Continue the rewrite -> review loop until the text passes or you hit 10 iterations per candidate.
 6. Keep track of the best-scoring candidate across the whole cycle. Do not default to the last version just because it is last.
