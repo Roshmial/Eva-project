@@ -49,6 +49,7 @@ Split the job into two layers:
 - Save the script under `~/.hermes/scripts/`.
 - In cron config, reference the script by filename only, not an absolute path.
 - Keep the script idempotent and side-effect-light unless persistence is explicitly needed.
+- For a rolling review of conversations, use a read-only preflight to select active user messages by message timestamp, including fresh messages in old threads. Emit bounded batches of session IDs and message IDs, expected counts, and a truncation flag; leave raw message text out of the preflight. In the agent step, use `session_search` with `session_id` and `around_message_id` for each anchor. Do not use discovery `after`/`before` to enforce the review window: those bounds filter by session start.
 
 3. Tighten source strategy for web-heavy jobs
 - Start from official URLs when available.
@@ -88,7 +89,7 @@ Split the job into two layers:
 - For backups, recompute the checksum and inspect the manifest/source counts. For sync jobs, verify the target file changed or was correctly reported unchanged.
 - Run one sibling job that shares the repaired runtime, then check the next scheduled execution path or service unit points to the same environment.
 - After a Hermes runtime change, inspect `hermes cron list --all`, not just the job that alerted. Group jobs by shared launcher, project environment, web provider, database, and delivery target; repair the dependency boundary once per group and rerun every previously failed job.
-- For user-facing jobs, verify execution and delivery separately. A durable `completed` run without `delivery_outcome=delivered` is not a recovered notification pipeline.
+- Verify mandatory checks and their evidence separately from run completion and delivery. A user-facing run expected to send needs `delivery_outcome=delivered`; a deliberately local or silent run may correctly be `suppressed`. For conversation reviews, require inspected/expected anchor counts in the saved report; if preflight was truncated or a required tool was blocked, report incomplete coverage rather than a clean finding. Leave approval policy unchanged; move deterministic work into the preflight.
 
 9. Treat input freshness as a release gate
 - A no-signal report is valid only after the source file exists, is readable, and is fresh for the job window.

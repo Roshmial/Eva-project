@@ -26,11 +26,12 @@ Use this when `hermes update` reports failure, leaves an old gateway running, or
 4. Build dependencies without disrupting the live gateway.
    - Run PM sync/install first and verify the new generation, imports, and launcher.
    - Refresh an outdated service definition before cutover so restart cannot relaunch the legacy venv.
-   - Keep the old gateway serving until the new runtime passes these checks.
+   - Keep the old gateway serving until the new runtime passes these checks. When staging from the live gateway, use `hermes update --no-gateway-restart` and allow a tracked run enough time for both the snapshot and the frontend builds. If a timeout interrupts the build, verify the previous updater and its build workers have exited, confirm the verified backup still covers the attempt, and resume the same release through the supported updater. Skip a duplicate backup only when the earlier backup succeeded and still covers the retry.
+   - Keep Hermes-managed runtime pins separate from user CLI and application runtimes. Verify a managed tool with `hermes pm doctor` and a user CLI with its resolved executable and a real invocation. A Node.js binary swap does not update a running application: after restarting the specific service, verify the process executable/version and its HTTP endpoint.
 
 5. Perform one controlled cutover.
-   - When invoked from inside the gateway, use Hermes's supported update/restart path; direct child commands may be refused because the gateway would kill them mid-command.
-   - End the in-flight turn before a drain-aware background update needs to restart the gateway.
+   - When invoked from inside the gateway, keep staging and cutover separate. If the in-process restart guard refuses the command, do not bypass it; use a supported operator path (the chat `/restart` command, when available, or `hermes gateway restart` from an independent shell). Give the user the shortest available path without asking for SSH when the chat command is sufficient. Keep status at staged until `hermes update --plan` shows the expected live commit.
+   - End the in-flight turn before a drain-aware background update needs to restart the gateway. After chat `/restart` acknowledges the request, treat an unchanged PID and missing notification at the suggested deadline as “cutover not yet confirmed.” Inspect `systemctl --user show hermes-gateway -p MainPID -p ActiveEnterTimestamp`, `hermes update --plan`, and recent unit logs. A pending notification marker is not proof of failure; active work may delay handover. Do not prescribe a second restart or a VM reboot merely because the notice is late.
    - Expect the updater process itself to receive SIGTERM during a successful self-restart; classify the operation from replacement evidence, not that exit code.
 
 6. Verify after cutover.

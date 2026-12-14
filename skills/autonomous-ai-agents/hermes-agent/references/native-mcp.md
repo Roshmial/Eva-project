@@ -13,6 +13,12 @@ Use this whenever you want to:
 
 For ad-hoc, one-off MCP tool calls from the terminal without configuring anything, see the `mcporter` skill instead.
 
+### Choosing a Perplexity surface
+
+Consult https://docs.perplexity.ai/llms.txt and the official [Perplexity API MCP guide](https://docs.perplexity.ai/docs/getting-started/integrations/mcp-server). The remote server at `https://api.perplexity.ai/mcp` documents account sign-in and API-key authentication; its documented tools include `perplexity_ask` and `perplexity_research` powered by Agent API. Treat sign-in as authorization for API tools on the selected organization, not as permission to read the user's private Perplexity threads. Verify that Hermes can authorize the configured server before claiming it is connected. Check [Projects & Billing](https://docs.perplexity.ai/docs/getting-started/projects) separately: consumer Pro/Max subscriptions and Computer credits do not fund the API project.
+
+Use the existing web backend for raw search, the official MCP tool if its contract suffices, or the official SDK when the requested deliverable explicitly depends on the Agent API request/response contract. For Agent API, verify `responses.create` and the documented endpoint alias against the installed SDK, request `web_search` when the selected preset does not supply it, read `output_text`, and keep citations separate from retrieved search results. A retrieved URL is not necessarily cited by the answer.
+
 ## Prerequisites
 
 - **mcp Python package** -- optional dependency; install with `pip install mcp`. If not installed, MCP support is silently disabled.

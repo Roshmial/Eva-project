@@ -68,6 +68,8 @@ Recommended verification order:
    - Pivot immediately to `terminal` + HTTP fetch or to browser tools.
    - State clearly that the docs were verified through raw fetch/browser rather than `web_extract`.
 
+For Linux browser launches, treat a persistent CDP service and a fresh `browser_exec` session as separate paths. If required Chrome libraries are already staged in user space, use a small `browser.executable_path` launcher scoped to that browser rather than a global `LD_LIBRARY_PATH` or a shared persistent profile. Verify the actual browser version and DOM read on each affected path. Before switching a persistent profile between major versions, preserve a stopped-profile copy for rollback; test the new release with sandbox enabled first.
+
 4. For behavior-changing operations, verify the real effect after the change.
    - Tool enable/disable changes usually require a fresh session (`/reset` in chat, relaunch in CLI).
    - Gateway/runtime changes often require restart.
@@ -245,6 +247,8 @@ hermes mcp configure NAME   Toggle tool selection
 How the built-in MCP client connects servers (stdio/HTTP), auto-discovers
 their tools, and exposes them as first-class tools, plus catalog install
 (`hermes mcp install <name>`): `skill_view(name="hermes-agent", file_path="references/native-mcp.md")`.
+
+For integrations where Hermes is the working interface, distinguish three requests before choosing the path: delegate a stage of work to a service (as with Gamma), authorize an account or project, or access existing private objects. Verify the provider's actual scopes and billing in official docs and check available connectors, configured MCP servers, and bundled plugins separately. An empty connector catalog result proves nothing about the provider's MCP or SDK; account sign-in proves nothing about history access or included API usage. Choose the surface the user asked for and explain any proposed substitution before coding.
 
 ### Gateway (Messaging Platforms)
 
@@ -1076,7 +1080,7 @@ Check logs first:
 hermes logs gateway --level WARNING --since 1h
 ```
 
-For a broader diagnostic bundle in a local audit or unattended cron, use `hermes debug share --local` (optionally with `--lines N`). It prints the report locally without uploading and includes log excerpts with secret redaction enabled by default; redact or filter further before sharing. Bare `hermes debug share` uploads an allowlisted summary, and `--nous` uploads a bundle with logs. Use either upload mode only with explicit authorization.
+For a broader diagnostic bundle in a local audit or unattended cron, use `hermes debug share --local` (optionally with a positive `--lines N`). It prints the report locally without uploading and includes log excerpts with secret redaction enabled by default; redact or filter further before sharing. Do not use `--lines 0` to omit logs: in v0.23.6 the zero-length tail slice prints the entire captured chunk. Even a small positive value limits log excerpts, not the whole report. For a narrow check, use a filtered `hermes logs` command instead. Bare `hermes debug share` uploads an allowlisted summary, and `--nous` uploads a bundle with logs. Use either upload mode only with explicit authorization.
 
 Prefer the built-in log viewer over raw `grep` when the CLI is available:
 - `hermes logs gateway -n 100` for the latest gateway lines;
@@ -1238,6 +1242,8 @@ python -m pytest tests/tools/ -q            # Specific area
 - Tests auto-redirect `HERMES_HOME` to temp dirs — never touch real `~/.hermes/`
 - Run full suite before pushing any change
 - Use `-o 'addopts='` to clear any baked-in pytest flags
+- For a provider SDK added to an existing plugin, confirm the checkout and actual interpreter first; a repository `.venv` and a managed gateway may use different Python versions and dependency trees. Use the existing package manager and lockfile, keep feature-only dependencies optional where appropriate, and verify in a matching Python environment without mixing `site-packages` across minor versions.
+- Check the provider's docs index and endpoint/SDK contract before implementation. Exercise the real SDK with a mocked HTTP transport (assert path, body, parsed fields and safe 401/429 handling); check actual Hermes registration after discovery, not just a mocked registration call. Then send a minimal public authenticated request, printing only status or response shape. Check secret presence only, never ask for keys in chat, and preserve `Retry-After` without immediate billable retries. Report local tests, live API success and target gateway/session activation separately; a mock 200 or unauthenticated 401 is not a successful live call.
 
 **Windows contributors:** `scripts/run_tests.sh` currently looks for POSIX venvs (`.venv/bin/activate` / `venv/bin/activate`) and will error out on Windows where the layout is `venv/Scripts/activate` + `python.exe`. The Hermes-installed venv at `venv/Scripts/` also has no `pip` or `pytest` — it's stripped for end-user install size. Workaround: install pytest + pytest-xdist + pyyaml into a system Python 3.11 user site (`/c/Program Files/Python311/python -m pip install --user pytest pytest-xdist pyyaml`), then run tests directly:
 

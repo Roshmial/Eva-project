@@ -103,9 +103,12 @@ def allowed_items(items: list[dict], semantic_bans: list[str]) -> list[dict]:
     return allowed
 
 
-def eligible_main_items(registry: dict) -> list[dict]:
-    """Return every non-banned main family; the pool, not a legacy allowlist, drives rotation."""
-    return allowed_items(registry.get('main_items', []), registry.get('semantic_bans', []))
+def eligible_main_items(registry: dict, *, delivery: bool = False) -> list[dict]:
+    items = allowed_items(registry.get('main_items', []), registry.get('semantic_bans', []))
+    if not delivery:
+        return items
+    # No reliable personal activity or location signal is supplied by this job.
+    return [item for item in items if item.get('scope') == 'universal']
 
 
 def is_actionable_linked_item(item: dict) -> bool:
@@ -135,7 +138,10 @@ def used_recent_ids(items: list[dict], recent_texts: list[str]) -> set[str]:
         if item_id.replace('-', ' ') in haystack:
             used.add(item_id)
             continue
-        toks = list(item_tokens(item))[:3]
+        if normalize(item.get("text", "")) in haystack:
+            used.add(item_id)
+            continue
+        toks = sorted(item_tokens(item), key=lambda token: (-len(token), token))[:3]
         if len(toks) >= 2 and all(tok in haystack for tok in toks[:2]):
             used.add(item_id)
     return used
@@ -249,11 +255,18 @@ def main() -> None:
     weather = fetch_weather_summary(today)
     seed = now.date().toordinal()
 
-    main_items = eligible_main_items(registry)
+    delivery = "--deliver" in sys.argv[1:]
+    main_items = eligible_main_items(registry, delivery=delivery)
     small_items = eligible_small_items(registry, weather['precipitation_likely'])
     if not main_items:
         raise RuntimeError('Daily registry has no valid main candidates after semantic bans')
     main_item, small_item = choose_pair(main_items, small_items, recent, seed, cooldown)
+
+    if delivery:
+        if main_item is None:
+            return
+        print(f"Доброе утро, Миша!\n\n{render_day_line(now, weekday, weather['weather_line'])}\n\n{main_item['text']}")
+        return
 
     print('DAILY_CONTEXT')
     print(f'today: {today}')
@@ -267,6 +280,11 @@ def main() -> None:
         compact = ' | '.join([line.strip() for line in text.splitlines() if line.strip()][2:])
         print(f'- recent_{idx}: {compact}')
     print('\nDAY_LINE_RENDERED')
+    print(render_day_line(now, weekday, weather['weather_line']))
+    print_availability(main_item, small_item, registry)
+
+
+def render_day_line(now, weekday, weather_line):
     ru_weekdays = {
         'Monday': 'Понедельник', 'Tuesday': 'Вторник', 'Wednesday': 'Среда',
         'Thursday': 'Четверг', 'Friday': 'Пятница', 'Saturday': 'Суббота', 'Sunday': 'Воскресенье'
@@ -275,8 +293,10 @@ def main() -> None:
         1: 'января', 2: 'февраля', 3: 'марта', 4: 'апреля', 5: 'мая', 6: 'июня',
         7: 'июля', 8: 'августа', 9: 'сентября', 10: 'октября', 11: 'ноября', 12: 'декабря'
     }
-    day_line = f"{ru_weekdays.get(weekday, weekday)}, {now.day} {month_names[now.month]}. {weather['weather_line']}"
-    print(day_line)
+    return f"{ru_weekdays.get(weekday, weekday)}, {now.day} {month_names[now.month]}. {weather_line}"
+
+
+def print_availability(main_item, small_item, registry):
     print('\nRECOMMENDATION_AVAILABILITY')
     print(f"- main_fresh: {str(main_item is not None).lower()}")
     print(f"- small_fresh: {str(small_item is not None).lower()}")

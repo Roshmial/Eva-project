@@ -1,0 +1,7 @@
+# Employer career cards
+
+- Separate a public URL from an active vacancy. Check the listing as well as the card title/metadata; archived employer pages can still render an application form. When listings conflict across channels, report each channel’s status separately.
+- If a corporate vacancy catalog paginates client-side, enumerate links through the visible pagination/«Показать ещё», deduplicate by exact URL, and reconcile with the catalog’s displayed total. Open relevant detail cards independently.
+- On Habr Career, inspect JobPosting `datePosted` and the visible `<time datetime>` separately: the latter can reflect a later refresh. Inspect the actual vacancy salary field rather than the estimate for comparable specialists. If the primary card has no date, date a corroborating posting by its own source and distinguish publication, observed-active date and archive date.
+- On getmatch, when the archive card omits the date in visible text, look for `published_at` in the exact card’s public HTML and verify that it belongs to that vacancy. Read the full salary line: `совокупно` is not fixed base pay, and `по версии getmatch` is a platform estimate rather than a disclosed employer offer.
+- If an exact HH card fails on the main domain, try its public regional host with the same `/vacancy/<id>` and confirm the id in the response. Take the work location from the card or its embedded address, not the regional hostname or the heading of a related-jobs widget.

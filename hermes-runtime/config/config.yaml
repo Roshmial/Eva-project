@@ -90,6 +90,7 @@ browser:
     loopback_host_alias: host.docker.internal
   cloud_provider: local
   use_gateway: false
+  executable_path: /home/hermes/.local/bin/hermes-chrome-runtime
 checkpoints:
   enabled: true
   max_snapshots: 20
@@ -473,9 +474,12 @@ command_allowlist:
   - command parser limit or malformed executable payload
   - delete in root path
   - execute_code
+  - hermes update (restarts gateway, kills running agents)
   - recursive delete
+  - reverse shell via /dev/tcp or /dev/udp redirect
   - script execution via -e/-c flag
   - stop/restart hermes gateway (kills running agents)
+  - stop/restart system service
 hooks_auto_accept: false
 security:
   allow_private_urls: false
@@ -583,7 +587,7 @@ secrets:
 paste_collapse_threshold: 5
 paste_collapse_threshold_fallback: 5
 paste_collapse_char_threshold: 2000
-_config_version: 54
+_config_version: 56
 model_aliases:
   light:
     provider: custom
@@ -672,6 +676,7 @@ plugins:
     - agent-run-debugger
     - claim-by-claim-fact-checker
     - completion-proof
+    - hermes-mobile-app-connector
     - ru-editorial-pass
   disabled: []
   entries:
@@ -698,3 +703,5 @@ plugins:
             proves: 16 slides, 16:9, required subtitle, no service markers or out-of-bounds top-level shapes
     ru-editorial-pass:
       allow_tool_override: false
+_default_plugins_installed:
+  - hermes-mobile-app-connector

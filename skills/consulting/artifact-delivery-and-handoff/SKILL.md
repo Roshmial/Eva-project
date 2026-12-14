@@ -42,6 +42,8 @@ When the requested deliverable is a file, the job is not complete until the file
 9. Deliver the file directly in the response using the platform delivery mechanism.
 10. Keep the chat response short; report only verified checks and any remaining verification boundary.
 
+For a typeset prose publication, keep one editable Markdown source and render it to local HTML with print CSS (`@page`, heading `break-after: avoid`, paragraph widows/orphans). With the available Chrome executable, use `--headless --no-pdf-header-footer --print-to-pdf=<absolute PDF path> file://<absolute HTML path>`; use an isolated browser profile when needed. Open the exact PDF with PyMuPDF: compare extracted headings and key claims to the source, compare clickable URI targets to the source links, check for sparse or blank pages, and render representative pages for visual checks of fonts, clipping, and overlaps. Deliver the PDF and editable source when layout is requested and no single format was specified.
+
 For the reusable single-file web application recipe, read `references/static-js-single-file-delivery.md`.
 
 # Response pattern

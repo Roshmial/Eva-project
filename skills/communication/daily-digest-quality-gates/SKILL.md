@@ -75,7 +75,7 @@ Reject classes:
 - tidying a bag, desk, shelf, tab, or file only to fill the message;
 - vague administrative commands such as «одним взглядом проверить» or «оставить опору на завтра».
 
-A supporting line is acceptable only when it is independently worth receiving: a current concrete event, a context-relevant route, or a named resource with a direct link and a clear reason to use it today. A specific tool, action, and acceptance test establish usability; require a separate verified same-day trigger to establish relevance. Omit a usable but ungrounded tip rather than polishing it.
+A recommendation must be independently worth receiving: a concrete action with an observable result, a selected material with a specific reason to open it, or a verified opportunity. Require a same-day trigger only if the recommendation depends on an event, location, weather, purchase, or active task. A pre-reviewed evergreen card can earn its place through usefulness and novelty alone.
 
 ## Evaluation rubric
 
@@ -91,7 +91,7 @@ When evaluating or filtering candidates, check:
 
 A candidate should be rejected if:
 - it is artificial;
-- it is generic enough to fit many similar days;
+- it gives generic advice with no specific action, result, or reason to open the material; evergreen usefulness by itself is not a defect;
 - it ignores a valid concrete same-day hook without a reason;
 - it is useful only in the weak sense of being unobjectionable;
 - it is a pseudo-recommendation from the reject classes above.
@@ -118,7 +118,11 @@ Make reject rules deterministic where the pipeline has a candidate registry: fil
 
 A candidate selector must return no candidate when fresh inventory is exhausted. Never rank a repeated item as a fallback merely to satisfy a fixed output shape; the delivery contract must permit a shorter message or `[SILENT]`.
 
-At final review, treat preflight flags such as `main_fresh` and `small_fresh` as evidence of non-repetition only. For each preselected recommendation, identify the verified fact in the supplied context that makes the advice relevant to the recipient today. The recommendation's own wording, a calendar date, or unrelated weather cannot establish that fact. If there is no such evidence, omit the recommendation even when the flag is true. Do not rewrite or replace a rejected preselected line. Use the permitted shorter format or `[SILENT]` if an empty recommendation set requires silence.
+Treat preflight flags such as `main_fresh` and `small_fresh` as evidence of non-repetition only. Before ranking, filter context-dependent recommendations by the verified facts they require. The card's own wording, calendar date, and unrelated weather cannot supply those facts. When no contextual card qualifies, use a fresh, pre-reviewed evergreen card; if neither class qualifies, follow the delivery contract.
+
+### Direct rendering from an approved pool
+
+When the advice edition uses an approved pool, classify cards at curation time and store the category explicitly. At runtime, filter by eligibility and recent sends, then render the selected card verbatim; do not put another generative veto between selection and delivery. Keep context-dependent cards dormant without their matching signal. For an advice edition, empty eligible inventory is a selection failure: suppress it rather than sending only weather. After an authorized correction, read back the active schedule, entry point and destination; run the exact entry point without duplicating Telegram delivery, and separately confirm the first actual delivery from the run record and emitted text. A successful preview proves rendering only.
 
 ### Renewable advice inventory
 For recurring daily advice, maintain a finite, curated candidate pool rather than substituting city events or a generic web scout when advice inventory runs low. Keep the sent-item ledger separate from the candidate pool: the ledger blocks repeats, while the pool supplies the next advice.
@@ -127,9 +131,9 @@ Target a pool of 40–50 concrete cards across balanced families. Refresh a defi
 
 Run the daily selector over every eligible family; do not hard-code a narrow subset that silently exhausts while valid inventory exists elsewhere. Require an explicit family distribution check before enabling a new pool.
 
-Treat supplementary recommendations as optional. Admit a linked card only when the text asks for a concrete action and the link is part of completing it; reject bare documentation, resource directories, and raw URLs because a reference alone is not daily advice.
+Keep practical actions and standalone materials in the main pool; supplementary lines are optional. A selected film, episode, article or tool can stand alone if the card explains why it is worth opening and gives a verified direct link. Reject bare documentation, resource directories and raw URLs. Balance work topics with learning, interests and rest; keep enough evergreen cards across families to cover the repeat window.
 
-When testing a replenishment run, inspect the produced pool and simulate consecutive selections before deployment. Verify item counts, family distribution, unique IDs, and non-repetition; report only the actual job result, never a queued run as if it had produced a pool.
+When testing a replenishment run, inspect the produced pool and simulate consecutive selections before deployment. Verify item counts, family distribution, unique IDs, and non-repetition. Measure eligible evergreen inventory separately from the total pool and simulate consecutive normal days without contextual signals: a full pool can still starve the selector. Ensure the actual weekly refresh rules preserve eligibility classification. Report only the actual job result, never a queued run as if it had produced a pool.
 
 Use `[SILENT]` only as the honest fail-safe while replenishment is unavailable or fails validation. It is not the normal replenishment strategy.
 

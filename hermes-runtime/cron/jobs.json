@@ -20,15 +20,15 @@
       "schedule_display": "0 15 * * *",
       "repeat": {
         "times": null,
-        "completed": 198
+        "completed": 205
       },
       "enabled": true,
       "state": "scheduled",
       "paused_at": null,
       "paused_reason": null,
       "created_at": "2026-05-27T15:43:18.595108+00:00",
-      "next_run_at": "2026-12-07T15:00:00+00:00",
-      "last_run_at": "2026-12-06T15:01:14.420702+00:00",
+      "next_run_at": "2026-12-14T15:00:00+00:00",
+      "last_run_at": "2026-12-13T15:00:42.711365+00:00",
       "last_status": "ok",
       "last_error": null,
       "last_delivery_error": null,
@@ -47,9 +47,9 @@
       "fire_claim": null,
       "failure_streak": 0,
       "last_dispatch": {
-        "scheduled_at": "2026-12-06T15:00:00+00:00",
-        "dispatched_at": "2026-12-06T15:00:59.924642+00:00",
-        "lateness_seconds": 59.9,
+        "scheduled_at": "2026-12-13T15:00:00+00:00",
+        "dispatched_at": "2026-12-13T15:00:29.328552+00:00",
+        "lateness_seconds": 29.3,
         "kind": "on_time"
       },
       "last_failure": {
@@ -57,7 +57,7 @@
         "detail": "RuntimeError: HTTP 429: The usage limit has been reached"
       },
       "canonical_completions": [
-        "4c4899bc7ccb4875b8595476198b479e"
+        "87b3ef1d999c42f999f55f1721cfeec8"
       ]
     },
     {
@@ -80,15 +80,15 @@
       "schedule_display": "55 14 * * *",
       "repeat": {
         "times": null,
-        "completed": 197
+        "completed": 204
       },
       "enabled": true,
       "state": "scheduled",
       "paused_at": null,
       "paused_reason": null,
       "created_at": "2026-05-28T14:07:14.429160+00:00",
-      "next_run_at": "2026-12-07T14:55:00+00:00",
-      "last_run_at": "2026-12-06T14:56:12.892286+00:00",
+      "next_run_at": "2026-12-14T14:55:00+00:00",
+      "last_run_at": "2026-12-13T14:55:40.663963+00:00",
       "last_status": "ok",
       "last_error": null,
       "last_delivery_error": null,
@@ -105,9 +105,9 @@
       "fire_claim": null,
       "failure_streak": 0,
       "last_dispatch": {
-        "scheduled_at": "2026-12-06T14:55:00+00:00",
-        "dispatched_at": "2026-12-06T14:55:59.931305+00:00",
-        "lateness_seconds": 59.9,
+        "scheduled_at": "2026-12-13T14:55:00+00:00",
+        "dispatched_at": "2026-12-13T14:55:29.325323+00:00",
+        "lateness_seconds": 29.3,
         "kind": "on_time"
       }
     },
@@ -131,15 +131,15 @@
       "schedule_display": "30 15 * * 0",
       "repeat": {
         "times": null,
-        "completed": 35
+        "completed": 36
       },
       "enabled": true,
       "state": "scheduled",
       "paused_at": null,
       "paused_reason": null,
       "created_at": "2026-05-28T14:07:15.436653+00:00",
-      "next_run_at": "2026-12-13T15:30:00+00:00",
-      "last_run_at": "2026-12-06T15:32:48.146520+00:00",
+      "next_run_at": "2026-12-20T15:30:00+00:00",
+      "last_run_at": "2026-12-13T15:31:22.489668+00:00",
       "last_status": "ok",
       "last_error": null,
       "last_delivery_error": null,
@@ -155,9 +155,9 @@
       "profile": null,
       "fire_claim": null,
       "last_dispatch": {
-        "scheduled_at": "2026-12-06T15:30:00+00:00",
-        "dispatched_at": "2026-12-06T15:30:59.949897+00:00",
-        "lateness_seconds": 59.9,
+        "scheduled_at": "2026-12-13T15:30:00+00:00",
+        "dispatched_at": "2026-12-13T15:30:29.326706+00:00",
+        "lateness_seconds": 29.3,
         "kind": "on_time"
       },
       "failure_streak": 0
@@ -182,15 +182,15 @@
       "schedule_display": "0 17 * * 0",
       "repeat": {
         "times": null,
-        "completed": 34
+        "completed": 35
       },
       "enabled": true,
       "state": "scheduled",
       "paused_at": null,
       "paused_reason": null,
       "created_at": "2026-05-29T23:47:34.685920+00:00",
-      "next_run_at": "2026-12-13T17:00:00+00:00",
-      "last_run_at": "2026-12-06T17:01:50.368362+00:00",
+      "next_run_at": "2026-12-20T17:00:00+00:00",
+      "last_run_at": "2026-12-13T17:01:33.705728+00:00",
       "last_status": "ok",
       "last_error": null,
       "last_delivery_error": null,
@@ -210,9 +210,9 @@
       "profile": null,
       "fire_claim": null,
       "last_dispatch": {
-        "scheduled_at": "2026-12-06T17:00:00+00:00",
-        "dispatched_at": "2026-12-06T17:00:59.947637+00:00",
-        "lateness_seconds": 59.9,
+        "scheduled_at": "2026-12-13T17:00:00+00:00",
+        "dispatched_at": "2026-12-13T17:00:29.326367+00:00",
+        "lateness_seconds": 29.3,
         "kind": "on_time"
       },
       "failure_streak": 0,
@@ -221,7 +221,7 @@
         "detail": "RuntimeError: HTTP 429: The usage limit has been reached"
       },
       "canonical_completions": [
-        "ae310dc0fa5743d8949991202b951211"
+        "a7251089f926443dbb1b0ff1a2c9c188"
       ]
     },
     {
@@ -244,15 +244,15 @@
       "schedule_display": "45 6 * * 1",
       "repeat": {
         "times": 999,
-        "completed": 36
+        "completed": 37
       },
       "enabled": true,
       "state": "scheduled",
       "paused_at": null,
       "paused_reason": null,
       "created_at": "2026-06-01T06:55:18.124834+00:00",
-      "next_run_at": "2026-12-07T06:45:00+00:00",
-      "last_run_at": "2026-11-30T06:48:43.775051+00:00",
+      "next_run_at": "2026-12-14T06:45:00+00:00",
+      "last_run_at": "2026-12-07T06:49:48.459837+00:00",
       "last_status": "ok",
       "last_error": null,
       "last_delivery_error": null,
@@ -271,9 +271,9 @@
       "profile": null,
       "fire_claim": null,
       "last_dispatch": {
-        "scheduled_at": "2026-11-30T06:45:00+00:00",
-        "dispatched_at": "2026-11-30T06:45:03.347246+00:00",
-        "lateness_seconds": 3.3,
+        "scheduled_at": "2026-12-07T06:45:00+00:00",
+        "dispatched_at": "2026-12-07T06:45:59.929075+00:00",
+        "lateness_seconds": 59.9,
         "kind": "on_time"
       },
       "failure_streak": 0,
@@ -282,7 +282,7 @@
         "detail": "RuntimeError: HTTP 429: The usage limit has been reached"
       },
       "canonical_completions": [
-        "318c11cbdc644a378c6e301a683696e6"
+        "6dccb2ba70904a46a0cc532ab3aeeb0e"
       ]
     },
     {
@@ -305,15 +305,15 @@
       "schedule_display": "20 18 * * *",
       "repeat": {
         "times": null,
-        "completed": 185
+        "completed": 192
       },
       "enabled": true,
       "state": "scheduled",
       "paused_at": null,
       "paused_reason": null,
       "created_at": "2026-06-03T13:04:32.165457+00:00",
-      "next_run_at": "2026-12-07T18:20:00+00:00",
-      "last_run_at": "2026-12-06T18:21:16.166761+00:00",
+      "next_run_at": "2026-12-14T18:20:00+00:00",
+      "last_run_at": "2026-12-13T18:20:40.810182+00:00",
       "last_status": "ok",
       "last_error": null,
       "last_delivery_error": null,
@@ -330,9 +330,9 @@
       "fire_claim": null,
       "failure_streak": 0,
       "last_dispatch": {
-        "scheduled_at": "2026-12-06T18:20:00+00:00",
-        "dispatched_at": "2026-12-06T18:20:59.944324+00:00",
-        "lateness_seconds": 59.9,
+        "scheduled_at": "2026-12-13T18:20:00+00:00",
+        "dispatched_at": "2026-12-13T18:20:29.328820+00:00",
+        "lateness_seconds": 29.3,
         "kind": "on_time"
       },
       "last_failure": {
@@ -360,15 +360,15 @@
       "schedule_display": "every 120m",
       "repeat": {
         "times": null,
-        "completed": 2153
+        "completed": 2236
       },
       "enabled": true,
       "state": "scheduled",
       "paused_at": null,
       "paused_reason": null,
       "created_at": "2026-06-06T23:55:03.424901+00:00",
-      "next_run_at": "2026-12-07T06:35:06.965216+00:00",
-      "last_run_at": "2026-12-07T04:35:06.965216+00:00",
+      "next_run_at": "2026-12-14T06:02:35.396760+00:00",
+      "last_run_at": "2026-12-14T04:02:35.396760+00:00",
       "last_status": "ok",
       "last_error": null,
       "last_delivery_error": null,
@@ -385,9 +385,9 @@
       "fire_claim": null,
       "failure_streak": 0,
       "last_dispatch": {
-        "scheduled_at": "2026-12-07T04:34:06.776996+00:00",
-        "dispatched_at": "2026-12-07T04:34:59.936335+00:00",
-        "lateness_seconds": 53.2,
+        "scheduled_at": "2026-12-14T04:01:35.932078+00:00",
+        "dispatched_at": "2026-12-14T04:02:29.329408+00:00",
+        "lateness_seconds": 53.4,
         "kind": "on_time"
       },
       "last_failure": {
@@ -407,8 +407,8 @@
       "model": null,
       "provider": null,
       "base_url": null,
-      "script": "cron_daily_brief_prep.py",
-      "no_agent": false,
+      "script": "cron_daily_brief_delivery.py",
+      "no_agent": true,
       "context_from": null,
       "schedule": {
         "kind": "cron",
@@ -418,15 +418,15 @@
       "schedule_display": "30 4 * * *",
       "repeat": {
         "times": null,
-        "completed": 316
+        "completed": 323
       },
       "enabled": true,
       "state": "scheduled",
       "paused_at": null,
       "paused_reason": null,
       "created_at": "2026-06-09T08:53:20.923608+00:00",
-      "next_run_at": "2026-12-08T04:30:00+00:00",
-      "last_run_at": "2026-12-07T04:31:14.711681+00:00",
+      "next_run_at": "2026-12-15T04:30:00+00:00",
+      "last_run_at": "2026-12-14T04:30:37.826652+00:00",
       "last_status": "ok",
       "last_error": null,
       "last_delivery_error": null,
@@ -445,9 +445,9 @@
       "fire_claim": null,
       "failure_streak": 0,
       "last_dispatch": {
-        "scheduled_at": "2026-12-07T04:30:00+00:00",
-        "dispatched_at": "2026-12-07T04:30:59.940950+00:00",
-        "lateness_seconds": 59.9,
+        "scheduled_at": "2026-12-14T04:30:00+00:00",
+        "dispatched_at": "2026-12-14T04:30:29.325548+00:00",
+        "lateness_seconds": 29.3,
         "kind": "on_time"
       },
       "last_failure": {
@@ -455,20 +455,21 @@
         "detail": "RuntimeError: HTTP 429: The usage limit has been reached"
       },
       "canonical_completions": [
-        "3cbde3600e834f54b34cc82e77e28c49"
+        "af600d07484b4be584f0cb6ffb5ad38b"
       ],
-      "last_delivery_reached_none": null
+      "last_delivery_reached_none": null,
+      "wrap_response": false
     },
     {
       "id": "319fed30bd3b",
       "name": "eva-agent-self-learning-daily",
-      "prompt": "Внутренняя ежедневная проверка поведенческих и delivery-паттернов Евы в профиле default. Это не пользовательский отчёт.\n\nЧерез session_search проверь последние 2–3 дня. Ищи только повторяющиеся дефекты поведения: лишние уточнения, нарушение формата, слабую проверку результата, пропуск live-валидации, неестественную русскую выдачу.\n\nИзменять skill через skill_manage можно только если паттерн подтверждён минимум в двух независимых пользовательских сессиях либо воспроизводится как прямое нарушение уже действующего контракта. При единичном сигнале верни `no change` и коротко зафиксируй его как наблюдение.\n\nНе меняй Hermes CLI/runbook, архитектурные правила, providers, cron, browser или local-first практики: это зона weekly job. Перед любой правкой проверь последние 7 дней output этой job, чтобы не повторять уже внесённый guardrail. Не трогай user memory.\n\nВерни короткий внутренний отчёт: доказательство паттерна, изменённый навык или no change, ожидаемый эффект.",
+      "prompt": "Внутренняя ежедневная проверка поведенческих и delivery-паттернов Евы в профиле default. Это не пользовательский отчёт.\n\nВходной скрипт перечисляет ветки по дате пользовательского сообщения, включая старые ветки. Для каждого message_id из preflight используй session_search с session_id и around_message_id, window=2 и role_filter=user,assistant. Не передавай after/before: они фильтруют дату создания ветки. Отметь число просмотренных идентификаторов из общего числа; любой пропуск укажи явно. Не цитируй сырые клиентские данные в отчёте. Если список пуст, вход недоступен или truncated=true, укажи границу охвата. Ищи только повторяющиеся дефекты поведения: лишние уточнения, нарушение формата, слабую проверку результата, пропуск live-валидации, неестественную русскую выдачу.\n\nИзменять skill через skill_manage можно только если паттерн подтверждён минимум в двух независимых пользовательских сессиях либо воспроизводится как прямое нарушение уже действующего контракта. При единичном сигнале верни `no change` и коротко зафиксируй его как наблюдение.\n\nНе меняй Hermes CLI/runbook, архитектурные правила, providers, cron, browser или local-first практики: это зона weekly job. Перед любой правкой проверь последние 7 дней output этой job, чтобы не повторять уже внесённый guardrail. Не трогай user memory.\n\nВерни короткий внутренний отчёт: доказательство паттерна, изменённый навык или no change, ожидаемый эффект.\n\nРаботай в рамках политики согласований cron: используй session_search и read_file для проверки. Не вызывай execute_code и не обходи блокировки через терминал. Если обязательная проверка не выполнена, прямо напиши «проверка неполная» с причиной; не выдавай это за проверенное отсутствие дефектов.",
       "skills": [],
       "skill": null,
       "model": null,
       "provider": null,
       "base_url": null,
-      "script": null,
+      "script": "eva_review_activity.py",
       "no_agent": false,
       "context_from": null,
       "schedule": {
@@ -479,15 +480,15 @@
       "schedule_display": "35 4 * * *",
       "repeat": {
         "times": null,
-        "completed": 175
+        "completed": 182
       },
       "enabled": true,
       "state": "scheduled",
       "paused_at": null,
       "paused_reason": null,
       "created_at": "2026-06-14T19:58:38.653901+00:00",
-      "next_run_at": "2026-12-08T04:35:00+00:00",
-      "last_run_at": "2026-12-07T04:37:05.107774+00:00",
+      "next_run_at": "2026-12-15T04:35:00+00:00",
+      "last_run_at": "2026-12-14T04:35:42.838818+00:00",
       "last_status": "ok",
       "last_error": null,
       "last_delivery_error": null,
@@ -503,13 +504,13 @@
       "fire_claim": null,
       "failure_streak": 0,
       "last_dispatch": {
-        "scheduled_at": "2026-12-07T04:35:00+00:00",
-        "dispatched_at": "2026-12-07T04:35:59.952575+00:00",
-        "lateness_seconds": 60.0,
+        "scheduled_at": "2026-12-14T04:35:00+00:00",
+        "dispatched_at": "2026-12-14T04:35:29.327522+00:00",
+        "lateness_seconds": 29.3,
         "kind": "on_time"
       },
       "canonical_completions": [
-        "20adbba8bba842ebb3fbda3a6d1f9c29"
+        "6e91764fc5314742b6d5af2cbf7e9332"
       ],
       "last_failure": {
         "at": "2026-12-01T05:46:20.938557+00:00",
@@ -536,15 +537,15 @@
       "schedule_display": "5 5 * * 0",
       "repeat": {
         "times": null,
-        "completed": 25
+        "completed": 26
       },
       "enabled": true,
       "state": "scheduled",
       "paused_at": null,
       "paused_reason": null,
       "created_at": "2026-06-14T19:58:39.664902+00:00",
-      "next_run_at": "2026-12-13T05:05:00+00:00",
-      "last_run_at": "2026-12-06T05:12:02.111643+00:00",
+      "next_run_at": "2026-12-20T05:05:00+00:00",
+      "last_run_at": "2026-12-13T05:09:21.229210+00:00",
       "last_status": "ok",
       "last_error": null,
       "last_delivery_error": null,
@@ -560,13 +561,13 @@
       "fire_claim": null,
       "failure_streak": 0,
       "last_dispatch": {
-        "scheduled_at": "2026-12-06T05:05:00+00:00",
-        "dispatched_at": "2026-12-06T05:05:59.940088+00:00",
-        "lateness_seconds": 59.9,
+        "scheduled_at": "2026-12-13T05:05:00+00:00",
+        "dispatched_at": "2026-12-13T05:05:29.323183+00:00",
+        "lateness_seconds": 29.3,
         "kind": "on_time"
       },
       "canonical_completions": [
-        "1458d6b46b7240219f03bfb46c4d218d"
+        "115f9d5311d24993a0ddea4c0d536db1"
       ]
     },
     {
@@ -589,15 +590,15 @@
       "schedule_display": "0 6 * * 1",
       "repeat": {
         "times": null,
-        "completed": 26
+        "completed": 27
       },
       "enabled": true,
       "state": "scheduled",
       "paused_at": null,
       "paused_reason": null,
       "created_at": "2026-06-17T19:26:57.855186+00:00",
-      "next_run_at": "2026-12-14T06:00:00+00:00",
-      "last_run_at": "2026-11-30T06:00:17.758894+00:00",
+      "next_run_at": "2026-12-21T06:00:00+00:00",
+      "last_run_at": "2026-12-07T06:01:12.051051+00:00",
       "last_status": "ok",
       "last_error": null,
       "last_delivery_error": null,
@@ -611,13 +612,14 @@
       "enabled_toolsets": null,
       "workdir": null,
       "fire_claim": {
-        "at": "2026-12-07T06:01:05.880159+00:00",
-        "by": "server-oig0ig:2710256:56518508ebcb47b1b909c16482b2c862"
+        "at": "2026-12-14T06:00:35.157231+00:00",
+        "by": "server-oig0ig:8183:4e6bef19070240489a1ded4c532b60e6",
+        "adopted_by": "server-oig0ig:111319"
       },
       "last_dispatch": {
-        "scheduled_at": "2026-12-07T06:00:00+00:00",
-        "dispatched_at": "2026-12-07T06:00:59.947185+00:00",
-        "lateness_seconds": 59.9,
+        "scheduled_at": "2026-12-14T06:00:00+00:00",
+        "dispatched_at": "2026-12-14T06:00:29.324760+00:00",
+        "lateness_seconds": 29.3,
         "kind": "on_time"
       },
       "failure_streak": 0
@@ -625,7 +627,7 @@
     {
       "id": "77c55ff55f7e",
       "name": "eva-weekly-advice-pool-refresh",
-      "prompt": "Еженедельное обновление пула ежедневных рекомендаций для Миши.\n\nРаботай только с `/home/hermes/workspace/eva-daily-usefulness-registry.yaml` и последними output основного daily job в `/home/hermes/.hermes/cron/output/329913efa98a/`.\n\nПул состоит из ровно 48 `main_items` и все они равноправны для selector. Целевой состав: 30 практических рекомендаций (`kind: action`) и 18 самостоятельных ресурсных рекомендаций (`kind: resource`).\n\nBootstrap: если в текущем пуле resource-карточек меньше 18, сначала доведи их до 18, заменяя только action-карточки. В этом единственном bootstrap-запуске разрешено заменить больше 12 карточек. После достижения состава 30/18 в обычный еженедельный запуск обновляй ровно 12 карточек: шесть action и шесть resource.\n\nРесурсная карточка сама является полноценной рекомендацией, а не приложением к совету. Для каждой resource-карточки обязательны: уникальный `id`, `family` (`video`, `audio`, `article`, `route`, `culture` или `tool`), `kind: resource`, короткий естественный текст по формуле «что посмотреть/послушать/открыть и зачем», прямая Markdown-ссылка, `url`, `source_checked: true`. Перед добавлением проверь ресурс через web: страница доступна, соответствует описанию, ссылка ведёт на сам материал или официальный источник. Не добавляй общую страницу документации, поисковую выдачу, плейлист без конкретного повода, устаревшее событие или непроверенную ссылку.\n\nДля action-карточки обязательны: уникальный `id`, одно из семейств `work`, `learning`, `communication`, `finance`, `body`, `systems`, `digital`, `life-quality`, `kind: action`, короткий конкретный текст. Никаких бытовых чек-листов, воды, псевдополезных действий, фиктивных ссылок и выдуманных фактов. Не используй semantic_bans.\n\nСохрани `semantic_bans` и `settings`; `settings.pool_target` должен быть 48, `settings.weekly_refresh_count` — 12. Если невозможно соблюсти все инварианты, исходный файл не меняй и верни JSON с `updated:false` и причиной.\n\nПосле изменения перечитай файл и верни только JSON: `{ \"updated\": true|false, \"bootstrap\": true|false, \"main_count\": N, \"action_count\": N, \"resource_count\": N, \"replaced_ids\": [...], \"invalid_items\": [] }`.",
+      "prompt": "Еженедельное обновление пула ежедневных рекомендаций для Миши.\n\nРаботай только с `/home/hermes/workspace/eva-daily-usefulness-registry.yaml` и последними output основного daily job в `/home/hermes/.hermes/cron/output/329913efa98a/`.\n\nПул состоит из ровно 48 `main_items` с явной пригодностью для утренней отправки. Целевой состав: 30 практических рекомендаций (`kind: action`) и 18 самостоятельных ресурсных рекомендаций (`kind: resource`).\n\nBootstrap: если в текущем пуле resource-карточек меньше 18, сначала доведи их до 18, заменяя только action-карточки. В этом единственном bootstrap-запуске разрешено заменить больше 12 карточек. После достижения состава 30/18 в обычный еженедельный запуск обновляй ровно 12 карточек: шесть action и шесть resource.\n\nРесурсная карточка сама является полноценной рекомендацией, а не приложением к совету. Для каждой resource-карточки обязательны: уникальный `id`, `family` (`video`, `audio`, `article`, `route`, `culture` или `tool`), `kind: resource`, короткий естественный текст по формуле «что посмотреть/послушать/открыть и зачем», прямая Markdown-ссылка, `url`, `source_checked: true`. Перед добавлением проверь ресурс через web: страница доступна, соответствует описанию, ссылка ведёт на сам материал или официальный источник. Не добавляй общую страницу документации, поисковую выдачу, плейлист без конкретного повода, устаревшее событие или непроверенную ссылку.\n\nДля action-карточки обязательны: уникальный `id`, одно из семейств `work`, `learning`, `communication`, `finance`, `body`, `systems`, `digital`, `life-quality`, `kind: action`, короткий конкретный текст. Никаких бытовых чек-листов, воды, псевдополезных действий, фиктивных ссылок и выдуманных фактов. Не используй semantic_bans.\n\nДля каждой карточки сохрани или укажи `scope`: `universal` — конкретное действие или самостоятельный материал, полезный в обычный день без отдельного триггера; `context` — нужен конкретный проект, покупка, инструмент, симптом или событие; `dry_moscow` — прогулка в Москве, требующая подтверждения местоположения и погоды. Утром автоматически используются только `universal`. Держи не менее 16 таких карточек; при обновлении не уменьшай их количество, пока не достигнешь 24. Не маскируй узкие советы условием «если»: для них `context`. Разнообразь темы и источники.\n\nСохрани `semantic_bans` и `settings`; `settings.pool_target` должен быть 48, `settings.weekly_refresh_count` — 12. Если невозможно соблюсти все инварианты, исходный файл не меняй и верни JSON с `updated:false` и причиной.\n\nПосле изменения перечитай файл и верни только JSON: `{ \"updated\": true|false, \"bootstrap\": true|false, \"main_count\": N, \"action_count\": N, \"resource_count\": N, \"replaced_ids\": [...], \"invalid_items\": [] }`.",
       "skills": [
         "daily-digest-quality-gates"
       ],
@@ -651,15 +653,15 @@
       "schedule_display": "45 3 * * 1",
       "repeat": {
         "times": null,
-        "completed": 13
+        "completed": 14
       },
       "enabled": true,
       "state": "scheduled",
       "paused_at": null,
       "paused_reason": null,
       "created_at": "2026-09-11T06:03:08.870344+00:00",
-      "next_run_at": "2026-12-14T03:45:00+00:00",
-      "last_run_at": "2026-12-07T03:48:19.344318+00:00",
+      "next_run_at": "2026-12-21T03:45:00+00:00",
+      "last_run_at": "2026-12-14T03:48:51.154811+00:00",
       "last_status": "ok",
       "last_error": null,
       "last_delivery_error": null,
@@ -681,14 +683,14 @@
       "workdir": "/home/hermes/workspace",
       "failure_deliver": "local",
       "last_dispatch": {
-        "scheduled_at": "2026-12-07T03:45:00+00:00",
-        "dispatched_at": "2026-12-07T03:45:59.935136+00:00",
-        "lateness_seconds": 59.9,
+        "scheduled_at": "2026-12-14T03:45:00+00:00",
+        "dispatched_at": "2026-12-14T03:45:29.329880+00:00",
+        "lateness_seconds": 29.3,
         "kind": "on_time"
       },
       "fire_claim": null,
       "canonical_completions": [
-        "d69e4e8edba447eabba75192bc976b5a"
+        "f244393deebb4e4885fe4d4d6bc48f57"
       ],
       "last_failure": {
         "at": "2026-11-16T03:45:36.827206+00:00",
@@ -696,5 +698,5 @@
       }
     }
   ],
-  "updated_at": "2026-12-07T06:01:05.881247+00:00"
+  "updated_at": "2026-12-14T06:00:35.158434+00:00"
 }

@@ -24,16 +24,16 @@ Use for:
 2. Prefer short, direct, human phrasing.
 3. A plain useful sentence is better than a clever sentence.
 4. If a concrete link makes the sentence clunky, drop the link instead of forcing it.
-5. Recommendations should be dynamic to the day, not a fixed checklist disguised with synonyms.
+5. Rotate an actively renewed, curated pool. Use a contextual recommendation when its trigger is verified; otherwise choose a fresh evergreen card with a concrete benefit. Vary topics and sources rather than disguising a fixed checklist with synonyms.
 6. Do not inspect or rewrite the user’s actual task content unless asked. Focus first on format, liveliness, and legibility.
 
 # Required generation workflow
 
-Follow this loop every time:
+Use this loop for newly written editions and when curating cards before they enter the recurring pool. For scheduled editions that select from an approved pool, use `daily-digest-quality-gates` for eligibility, rotation and direct rendering; do not rerun this editorial loop on a selected approved card.
 
 1. Generate several draft candidates, not just one. Minimum: 3 candidates with different rhythm or recommendation mix.
 2. Make at least one candidate that tries a live content recommendation when appropriate: video, music, article, event, or route.
-3. Review candidates against the profile’s 37-point editorial checklist in SOUL.md. In particular, turn noun chains into direct actions, remove repeated conclusions, and reject stock rubrics and advice that could have been sent any day. Reread the selected text after edits. If there is no verified same-day reason for a tip, omit it instead of polishing it.
+3. Review candidates against the profile’s 37-point editorial checklist in SOUL.md. In particular, turn noun chains into direct actions, remove repeated conclusions, and reject stock rubrics and advice so generic that it adds no value on any particular day. Reread the selected text after edits. If a tip depends on the day's circumstances, omit it unless the trigger is verified. For a curated evergreen tip, check concrete value and recent repetition instead.
 4. If a candidate does not pass, rewrite it and review again.
 5. Continue the rewrite -> review loop until the text passes or you hit 10 iterations per candidate.
 6. Keep track of the best-scoring candidate across the whole cycle. Do not default to the last version just because it is last.
@@ -118,10 +118,7 @@ For an ordinary workday with no real external anchor:
 - do not force a city or event recommendation just to avoid emptiness;
 - a short honest line is better than pseudo-concrete "productivity" filler.
 
-Allowed shape for a normal workday:
-- weather;
-- one plain line that there is no separate external plot for today, if true;
-- optionally one short human line of orientation, only if it does not sound managerial, editorial, or falsely deep.
+On a normal workday, put one fresh, useful evergreen recommendation next to the weather if there is no verified contextual hook. Leave out remarks about the lack of news or events. If no eligible recommendation remains, apply the advice edition's delivery contract rather than inventing filler.
 
 Fail candidates that lean on any of these patterns:
 - event-centric framing when the event is not actually what shapes the day;
@@ -139,7 +136,7 @@ Prefer a short Telegram note with one live main thought and 1–2 genuinely diff
 If the explicit `Фокус дня:` label makes the text worse, drop it.
 
 A draft also fails if:
-- the supposed main thought could be pasted into almost any weekday unchanged;
+- the supposed main thought is generic orientation without a concrete benefit;
 - the main thought and a trip/admin recommendation collapse into the same storyline;
 - two recommendations both orbit the same trip/logistics plot in softer words;
 - the text sounds like a mini-plan or checklist instead of a normal human morning message.

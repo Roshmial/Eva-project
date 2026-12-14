@@ -52,7 +52,7 @@ Do not use when:
 ## Required workflow
 
 1. Establish the real cluster.
-   - Count repeated classes over the last 24h/72h.
+   - First confirm the event source belongs to the running deployment and inspect the latest event timestamp. Count repeated classes over the last 24h/72h by event time (for example `logged_at`), not file existence or modification time. If telemetry is stale or ownership is uncertain, report current coverage as unverified and use available live service checks or logs; historical events are leads, not current incidents.
    - Separate:
      - `chat_task_error`
      - `chat_task_degraded_result`
