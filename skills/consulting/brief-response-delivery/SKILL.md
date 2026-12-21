@@ -75,6 +75,7 @@ If the obvious next validation is available now, do it in the same work cycle in
 ## For Misha
 - If a concise answer is possible, prefer it.
 - When more detail is necessary, still lead with the conclusion first and keep the rest tightly bounded.
+- For a follow-up about a total, percentage or missing data, answer using the object already under discussion first. Name the denominator and distinguish records with a value, records without a value and items outside the file or sample. If a broader total is relevant, label it separately; it does not answer whether the remaining data are available.
 
 ## Verification
 Before sending, check:

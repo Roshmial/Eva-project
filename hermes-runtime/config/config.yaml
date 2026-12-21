@@ -357,6 +357,7 @@ voice:
   beep_enabled: true
   silence_threshold: 200
   silence_duration: 3.0
+  voice_chat_mode: chained
 human_delay:
   mode: 'off'
   min_ms: 800
@@ -379,7 +380,6 @@ delegation:
   api_key: ''
   api_mode: ''
   inherit_mcp_toolsets: true
-  max_iterations: 250
   child_timeout_seconds: 600
   reasoning_effort: ''
   max_concurrent_children: 10
@@ -561,6 +561,7 @@ sessions:
 onboarding:
   seen:
     busy_input_prompt: true
+    tool_progress_prompt: true
   profile_build: ask
 updates:
   pre_update_backup: true
@@ -587,7 +588,7 @@ secrets:
 paste_collapse_threshold: 5
 paste_collapse_threshold_fallback: 5
 paste_collapse_char_threshold: 2000
-_config_version: 56
+_config_version: 59
 model_aliases:
   light:
     provider: custom
@@ -622,6 +623,8 @@ platform_toolsets:
     - tts
     - vision
     - web
+    - privacy_xray
+    - sourcebook
   telegram:
     - browser
     - clarify
@@ -640,24 +643,44 @@ platform_toolsets:
     - tts
     - vision
     - web
+    - privacy_xray
+    - sourcebook
   discord:
     - hermes-discord
+    - privacy_xray
+    - sourcebook
   whatsapp:
     - hermes-whatsapp
+    - privacy_xray
+    - sourcebook
   slack:
     - hermes-slack
+    - privacy_xray
+    - sourcebook
   signal:
     - hermes-signal
+    - privacy_xray
+    - sourcebook
   homeassistant:
     - hermes-homeassistant
+    - privacy_xray
+    - sourcebook
   qqbot:
     - hermes-qqbot
+    - privacy_xray
+    - sourcebook
   yuanbao:
     - hermes-yuanbao
+    - privacy_xray
+    - sourcebook
   teams:
     - hermes-teams
+    - privacy_xray
+    - sourcebook
   google_chat:
     - hermes-google_chat
+    - privacy_xray
+    - sourcebook
 custom_providers:
   - name: local_gemma_4_26
     base_url: http://127.0.0.1:8080/v1
@@ -676,8 +699,15 @@ plugins:
     - agent-run-debugger
     - claim-by-claim-fact-checker
     - completion-proof
+    - google
     - hermes-mobile-app-connector
+    - privacy-xray
+    - qqbot
+    - redactgate
     - ru-editorial-pass
+    - sourcebook
+    - token-lens
+    - weixin
   disabled: []
   entries:
     completion-proof:
@@ -703,5 +733,21 @@ plugins:
             proves: 16 slides, 16:9, required subtitle, no service markers or out-of-bounds top-level shapes
     ru-editorial-pass:
       allow_tool_override: false
+    token-lens:
+      evolve_rules: false
+      min_sessions: 1000000000
+    privacy-xray:
+      settings:
+        guard: false
+    sourcebook:
+      allow_tool_override: false
 _default_plugins_installed:
+  - google
   - hermes-mobile-app-connector
+  - qqbot
+  - weixin
+telemetry:
+  shared_metrics:
+    enabled: false
+    send: false
+    offer_version: 2

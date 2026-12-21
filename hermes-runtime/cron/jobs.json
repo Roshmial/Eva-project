@@ -20,15 +20,15 @@
       "schedule_display": "0 15 * * *",
       "repeat": {
         "times": null,
-        "completed": 205
+        "completed": 212
       },
       "enabled": true,
       "state": "scheduled",
       "paused_at": null,
       "paused_reason": null,
       "created_at": "2026-05-27T15:43:18.595108+00:00",
-      "next_run_at": "2026-12-14T15:00:00+00:00",
-      "last_run_at": "2026-12-13T15:00:42.711365+00:00",
+      "next_run_at": "2026-12-21T15:00:00+00:00",
+      "last_run_at": "2026-12-20T15:00:24.873542+00:00",
       "last_status": "ok",
       "last_error": null,
       "last_delivery_error": null,
@@ -47,9 +47,9 @@
       "fire_claim": null,
       "failure_streak": 0,
       "last_dispatch": {
-        "scheduled_at": "2026-12-13T15:00:00+00:00",
-        "dispatched_at": "2026-12-13T15:00:29.328552+00:00",
-        "lateness_seconds": 29.3,
+        "scheduled_at": "2026-12-20T15:00:00+00:00",
+        "dispatched_at": "2026-12-20T15:00:09.253580+00:00",
+        "lateness_seconds": 9.3,
         "kind": "on_time"
       },
       "last_failure": {
@@ -57,8 +57,9 @@
         "detail": "RuntimeError: HTTP 429: The usage limit has been reached"
       },
       "canonical_completions": [
-        "87b3ef1d999c42f999f55f1721cfeec8"
-      ]
+        "fd4a7709e9424c34acee28348f30830b"
+      ],
+      "last_run_silent": false
     },
     {
       "id": "de89221045ae",
@@ -80,15 +81,15 @@
       "schedule_display": "55 14 * * *",
       "repeat": {
         "times": null,
-        "completed": 204
+        "completed": 211
       },
       "enabled": true,
       "state": "scheduled",
       "paused_at": null,
       "paused_reason": null,
       "created_at": "2026-05-28T14:07:14.429160+00:00",
-      "next_run_at": "2026-12-14T14:55:00+00:00",
-      "last_run_at": "2026-12-13T14:55:40.663963+00:00",
+      "next_run_at": "2026-12-21T14:55:00+00:00",
+      "last_run_at": "2026-12-20T14:55:23.971566+00:00",
       "last_status": "ok",
       "last_error": null,
       "last_delivery_error": null,
@@ -105,11 +106,12 @@
       "fire_claim": null,
       "failure_streak": 0,
       "last_dispatch": {
-        "scheduled_at": "2026-12-13T14:55:00+00:00",
-        "dispatched_at": "2026-12-13T14:55:29.325323+00:00",
-        "lateness_seconds": 29.3,
+        "scheduled_at": "2026-12-20T14:55:00+00:00",
+        "dispatched_at": "2026-12-20T14:55:09.260185+00:00",
+        "lateness_seconds": 9.3,
         "kind": "on_time"
-      }
+      },
+      "last_run_silent": false
     },
     {
       "id": "d4ee53b4795c",
@@ -131,15 +133,15 @@
       "schedule_display": "30 15 * * 0",
       "repeat": {
         "times": null,
-        "completed": 36
+        "completed": 37
       },
       "enabled": true,
       "state": "scheduled",
       "paused_at": null,
       "paused_reason": null,
       "created_at": "2026-05-28T14:07:15.436653+00:00",
-      "next_run_at": "2026-12-20T15:30:00+00:00",
-      "last_run_at": "2026-12-13T15:31:22.489668+00:00",
+      "next_run_at": "2026-12-27T15:30:00+00:00",
+      "last_run_at": "2026-12-20T15:31:07.444914+00:00",
       "last_status": "ok",
       "last_error": null,
       "last_delivery_error": null,
@@ -155,12 +157,13 @@
       "profile": null,
       "fire_claim": null,
       "last_dispatch": {
-        "scheduled_at": "2026-12-13T15:30:00+00:00",
-        "dispatched_at": "2026-12-13T15:30:29.326706+00:00",
-        "lateness_seconds": 29.3,
+        "scheduled_at": "2026-12-20T15:30:00+00:00",
+        "dispatched_at": "2026-12-20T15:30:09.257032+00:00",
+        "lateness_seconds": 9.3,
         "kind": "on_time"
       },
-      "failure_streak": 0
+      "failure_streak": 0,
+      "last_run_silent": false
     },
     {
       "id": "5e291c60ab09",
@@ -182,15 +185,15 @@
       "schedule_display": "0 17 * * 0",
       "repeat": {
         "times": null,
-        "completed": 35
+        "completed": 36
       },
       "enabled": true,
       "state": "scheduled",
       "paused_at": null,
       "paused_reason": null,
       "created_at": "2026-05-29T23:47:34.685920+00:00",
-      "next_run_at": "2026-12-20T17:00:00+00:00",
-      "last_run_at": "2026-12-13T17:01:33.705728+00:00",
+      "next_run_at": "2026-12-27T17:00:00+00:00",
+      "last_run_at": "2026-12-20T17:01:51.484513+00:00",
       "last_status": "ok",
       "last_error": null,
       "last_delivery_error": null,
@@ -210,9 +213,9 @@
       "profile": null,
       "fire_claim": null,
       "last_dispatch": {
-        "scheduled_at": "2026-12-13T17:00:00+00:00",
-        "dispatched_at": "2026-12-13T17:00:29.326367+00:00",
-        "lateness_seconds": 29.3,
+        "scheduled_at": "2026-12-20T17:00:00+00:00",
+        "dispatched_at": "2026-12-20T17:00:09.261394+00:00",
+        "lateness_seconds": 9.3,
         "kind": "on_time"
       },
       "failure_streak": 0,
@@ -221,8 +224,9 @@
         "detail": "RuntimeError: HTTP 429: The usage limit has been reached"
       },
       "canonical_completions": [
-        "a7251089f926443dbb1b0ff1a2c9c188"
-      ]
+        "e35fcbc8e2ef41989567a37c93b5a1bd"
+      ],
+      "last_run_silent": false
     },
     {
       "id": "3c26e0954d43",
@@ -244,15 +248,15 @@
       "schedule_display": "45 6 * * 1",
       "repeat": {
         "times": 999,
-        "completed": 37
+        "completed": 38
       },
       "enabled": true,
       "state": "scheduled",
       "paused_at": null,
       "paused_reason": null,
       "created_at": "2026-06-01T06:55:18.124834+00:00",
-      "next_run_at": "2026-12-14T06:45:00+00:00",
-      "last_run_at": "2026-12-07T06:49:48.459837+00:00",
+      "next_run_at": "2026-12-21T06:45:00+00:00",
+      "last_run_at": "2026-12-14T06:51:48.685105+00:00",
       "last_status": "ok",
       "last_error": null,
       "last_delivery_error": null,
@@ -271,9 +275,9 @@
       "profile": null,
       "fire_claim": null,
       "last_dispatch": {
-        "scheduled_at": "2026-12-07T06:45:00+00:00",
-        "dispatched_at": "2026-12-07T06:45:59.929075+00:00",
-        "lateness_seconds": 59.9,
+        "scheduled_at": "2026-12-14T06:45:00+00:00",
+        "dispatched_at": "2026-12-14T06:45:29.332009+00:00",
+        "lateness_seconds": 29.3,
         "kind": "on_time"
       },
       "failure_streak": 0,
@@ -282,7 +286,7 @@
         "detail": "RuntimeError: HTTP 429: The usage limit has been reached"
       },
       "canonical_completions": [
-        "6dccb2ba70904a46a0cc532ab3aeeb0e"
+        "e32e2c6364e84f8380eb1ac9232eed03"
       ]
     },
     {
@@ -305,15 +309,15 @@
       "schedule_display": "20 18 * * *",
       "repeat": {
         "times": null,
-        "completed": 192
+        "completed": 199
       },
       "enabled": true,
       "state": "scheduled",
       "paused_at": null,
       "paused_reason": null,
       "created_at": "2026-06-03T13:04:32.165457+00:00",
-      "next_run_at": "2026-12-14T18:20:00+00:00",
-      "last_run_at": "2026-12-13T18:20:40.810182+00:00",
+      "next_run_at": "2026-12-21T18:20:00+00:00",
+      "last_run_at": "2026-12-20T18:23:50.202365+00:00",
       "last_status": "ok",
       "last_error": null,
       "last_delivery_error": null,
@@ -330,15 +334,16 @@
       "fire_claim": null,
       "failure_streak": 0,
       "last_dispatch": {
-        "scheduled_at": "2026-12-13T18:20:00+00:00",
-        "dispatched_at": "2026-12-13T18:20:29.328820+00:00",
-        "lateness_seconds": 29.3,
+        "scheduled_at": "2026-12-20T18:20:00+00:00",
+        "dispatched_at": "2026-12-20T18:20:09.260873+00:00",
+        "lateness_seconds": 9.3,
         "kind": "on_time"
       },
       "last_failure": {
         "at": "2026-10-18T18:20:17.159527+00:00",
         "detail": "Script exited with code 1\nstderr:\nTraceback (most recent call last):\n  File \"<string>\", line 16, in <module>\n    exec(code, main.__dict__)\n    ~~~~^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/hermes/.hermes/scripts/eva_hub_backup.py\", line 4, in <module>\n    runpy.run_path('/home/hermes/workspace/eva-data/backup_eva_hub.py', run_name='__main__')\n    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen runpy>\", line 294, in run_path\n  File \"<frozen runpy>\", line 98, in _run_module_code\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/home/hermes/workspace/eva-data/backup_eva_hub.py\", line 10, in <module>\n    import duckdb\nModuleNotFoundError: No module named 'duckdb'"
-      }
+      },
+      "last_run_silent": false
     },
     {
       "id": "ca9b2de84277",
@@ -360,15 +365,15 @@
       "schedule_display": "every 120m",
       "repeat": {
         "times": null,
-        "completed": 2236
+        "completed": 2320
       },
       "enabled": true,
       "state": "scheduled",
       "paused_at": null,
       "paused_reason": null,
       "created_at": "2026-06-06T23:55:03.424901+00:00",
-      "next_run_at": "2026-12-14T06:02:35.396760+00:00",
-      "last_run_at": "2026-12-14T04:02:35.396760+00:00",
+      "next_run_at": "2026-12-21T07:26:19.159321+00:00",
+      "last_run_at": "2026-12-21T05:26:19.159321+00:00",
       "last_status": "ok",
       "last_error": null,
       "last_delivery_error": null,
@@ -385,15 +390,16 @@
       "fire_claim": null,
       "failure_streak": 0,
       "last_dispatch": {
-        "scheduled_at": "2026-12-14T04:01:35.932078+00:00",
-        "dispatched_at": "2026-12-14T04:02:29.329408+00:00",
-        "lateness_seconds": 53.4,
+        "scheduled_at": "2026-12-21T05:25:18.659492+00:00",
+        "dispatched_at": "2026-12-21T05:26:09.257333+00:00",
+        "lateness_seconds": 50.6,
         "kind": "on_time"
       },
       "last_failure": {
         "at": "2026-10-18T20:49:23.149250+00:00",
         "detail": "Script exited with code 1\nstderr:\nTraceback (most recent call last):\n  File \"/home/hermes/.hermes/scripts/sync_eva_hub_to_telegram_context.py\", line 163, in <module>\n    raise SystemExit(main())\n                     ^^^^^^\n  File \"/home/hermes/.hermes/scripts/sync_eva_hub_to_telegram_context.py\", line 135, in main\n    content = build_context()\n              ^^^^^^^^^^^^^^^\n  File \"/home/hermes/.hermes/scripts/sync_eva_hub_to_telegram_context.py\", line 93, in build_context\n    interaction_row, decision_rows = _read_context_from_connection(con)\n                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/hermes/.hermes/scripts/sync_eva_hub_to_telegram_context.py\", line 76, in _read_context_from_connection\n    ).fetchone()\n      ^^^^^^^^^^\nduckdb.duckdb.InvalidInputException: Invalid Input Error: Required module 'pytz' failed to import, due to the following Python exception:\nModuleNotFoundError: No module named 'pytz'"
-      }
+      },
+      "last_run_silent": true
     },
     {
       "id": "329913efa98a",
@@ -418,15 +424,15 @@
       "schedule_display": "30 4 * * *",
       "repeat": {
         "times": null,
-        "completed": 323
+        "completed": 330
       },
       "enabled": true,
       "state": "scheduled",
       "paused_at": null,
       "paused_reason": null,
       "created_at": "2026-06-09T08:53:20.923608+00:00",
-      "next_run_at": "2026-12-15T04:30:00+00:00",
-      "last_run_at": "2026-12-14T04:30:37.826652+00:00",
+      "next_run_at": "2026-12-22T04:30:00+00:00",
+      "last_run_at": "2026-12-21T04:30:20.617274+00:00",
       "last_status": "ok",
       "last_error": null,
       "last_delivery_error": null,
@@ -445,9 +451,9 @@
       "fire_claim": null,
       "failure_streak": 0,
       "last_dispatch": {
-        "scheduled_at": "2026-12-14T04:30:00+00:00",
-        "dispatched_at": "2026-12-14T04:30:29.325548+00:00",
-        "lateness_seconds": 29.3,
+        "scheduled_at": "2026-12-21T04:30:00+00:00",
+        "dispatched_at": "2026-12-21T04:30:09.256823+00:00",
+        "lateness_seconds": 9.3,
         "kind": "on_time"
       },
       "last_failure": {
@@ -458,7 +464,8 @@
         "af600d07484b4be584f0cb6ffb5ad38b"
       ],
       "last_delivery_reached_none": null,
-      "wrap_response": false
+      "wrap_response": false,
+      "last_run_silent": false
     },
     {
       "id": "319fed30bd3b",
@@ -480,15 +487,15 @@
       "schedule_display": "35 4 * * *",
       "repeat": {
         "times": null,
-        "completed": 182
+        "completed": 189
       },
       "enabled": true,
       "state": "scheduled",
       "paused_at": null,
       "paused_reason": null,
       "created_at": "2026-06-14T19:58:38.653901+00:00",
-      "next_run_at": "2026-12-15T04:35:00+00:00",
-      "last_run_at": "2026-12-14T04:35:42.838818+00:00",
+      "next_run_at": "2026-12-22T04:35:00+00:00",
+      "last_run_at": "2026-12-21T04:36:41.407769+00:00",
       "last_status": "ok",
       "last_error": null,
       "last_delivery_error": null,
@@ -504,18 +511,19 @@
       "fire_claim": null,
       "failure_streak": 0,
       "last_dispatch": {
-        "scheduled_at": "2026-12-14T04:35:00+00:00",
-        "dispatched_at": "2026-12-14T04:35:29.327522+00:00",
-        "lateness_seconds": 29.3,
+        "scheduled_at": "2026-12-21T04:35:00+00:00",
+        "dispatched_at": "2026-12-21T04:35:09.256980+00:00",
+        "lateness_seconds": 9.3,
         "kind": "on_time"
       },
       "canonical_completions": [
-        "6e91764fc5314742b6d5af2cbf7e9332"
+        "6de092188c884412a48a3966d0a94bd8"
       ],
       "last_failure": {
         "at": "2026-12-01T05:46:20.938557+00:00",
         "detail": "RuntimeError: Hermes can't reach the model provider. You may be offline. Check your internet connection and try again."
-      }
+      },
+      "last_run_silent": false
     },
     {
       "id": "6dfe0d3e6fa0",
@@ -537,15 +545,15 @@
       "schedule_display": "5 5 * * 0",
       "repeat": {
         "times": null,
-        "completed": 26
+        "completed": 27
       },
       "enabled": true,
       "state": "scheduled",
       "paused_at": null,
       "paused_reason": null,
       "created_at": "2026-06-14T19:58:39.664902+00:00",
-      "next_run_at": "2026-12-20T05:05:00+00:00",
-      "last_run_at": "2026-12-13T05:09:21.229210+00:00",
+      "next_run_at": "2026-12-27T05:05:00+00:00",
+      "last_run_at": "2026-12-20T05:11:52.220203+00:00",
       "last_status": "ok",
       "last_error": null,
       "last_delivery_error": null,
@@ -561,14 +569,15 @@
       "fire_claim": null,
       "failure_streak": 0,
       "last_dispatch": {
-        "scheduled_at": "2026-12-13T05:05:00+00:00",
-        "dispatched_at": "2026-12-13T05:05:29.323183+00:00",
-        "lateness_seconds": 29.3,
+        "scheduled_at": "2026-12-20T05:05:00+00:00",
+        "dispatched_at": "2026-12-20T05:05:09.259515+00:00",
+        "lateness_seconds": 9.3,
         "kind": "on_time"
       },
       "canonical_completions": [
-        "115f9d5311d24993a0ddea4c0d536db1"
-      ]
+        "b57b497508a74f0ebfcf0f0d427875a8"
+      ],
+      "last_run_silent": false
     },
     {
       "id": "2a42427656fa",
@@ -590,15 +599,15 @@
       "schedule_display": "0 6 * * 1",
       "repeat": {
         "times": null,
-        "completed": 27
+        "completed": 28
       },
       "enabled": true,
       "state": "scheduled",
       "paused_at": null,
       "paused_reason": null,
       "created_at": "2026-06-17T19:26:57.855186+00:00",
-      "next_run_at": "2026-12-21T06:00:00+00:00",
-      "last_run_at": "2026-12-07T06:01:12.051051+00:00",
+      "next_run_at": "2026-12-28T06:00:00+00:00",
+      "last_run_at": "2026-12-14T06:00:41.003544+00:00",
       "last_status": "ok",
       "last_error": null,
       "last_delivery_error": null,
@@ -612,14 +621,14 @@
       "enabled_toolsets": null,
       "workdir": null,
       "fire_claim": {
-        "at": "2026-12-14T06:00:35.157231+00:00",
-        "by": "server-oig0ig:8183:4e6bef19070240489a1ded4c532b60e6",
-        "adopted_by": "server-oig0ig:111319"
+        "at": "2026-12-21T06:00:18.555312+00:00",
+        "by": "server-oig0ig:121881:4f1bf106bb114cbdbccb5284fd9abfca",
+        "adopted_by": "server-oig0ig:267597"
       },
       "last_dispatch": {
-        "scheduled_at": "2026-12-14T06:00:00+00:00",
-        "dispatched_at": "2026-12-14T06:00:29.324760+00:00",
-        "lateness_seconds": 29.3,
+        "scheduled_at": "2026-12-21T06:00:00+00:00",
+        "dispatched_at": "2026-12-21T06:00:09.261971+00:00",
+        "lateness_seconds": 9.3,
         "kind": "on_time"
       },
       "failure_streak": 0
@@ -653,15 +662,15 @@
       "schedule_display": "45 3 * * 1",
       "repeat": {
         "times": null,
-        "completed": 14
+        "completed": 15
       },
       "enabled": true,
       "state": "scheduled",
       "paused_at": null,
       "paused_reason": null,
       "created_at": "2026-09-11T06:03:08.870344+00:00",
-      "next_run_at": "2026-12-21T03:45:00+00:00",
-      "last_run_at": "2026-12-14T03:48:51.154811+00:00",
+      "next_run_at": "2026-12-28T03:45:00+00:00",
+      "last_run_at": "2026-12-21T03:48:07.207094+00:00",
       "last_status": "ok",
       "last_error": null,
       "last_delivery_error": null,
@@ -683,20 +692,21 @@
       "workdir": "/home/hermes/workspace",
       "failure_deliver": "local",
       "last_dispatch": {
-        "scheduled_at": "2026-12-14T03:45:00+00:00",
-        "dispatched_at": "2026-12-14T03:45:29.329880+00:00",
-        "lateness_seconds": 29.3,
+        "scheduled_at": "2026-12-21T03:45:00+00:00",
+        "dispatched_at": "2026-12-21T03:45:09.251777+00:00",
+        "lateness_seconds": 9.3,
         "kind": "on_time"
       },
       "fire_claim": null,
       "canonical_completions": [
-        "f244393deebb4e4885fe4d4d6bc48f57"
+        "aa641c3e543d4c389fbbde74996ae14a"
       ],
       "last_failure": {
         "at": "2026-11-16T03:45:36.827206+00:00",
         "detail": "RuntimeError: HTTP 429: The usage limit has been reached"
-      }
+      },
+      "last_run_silent": false
     }
   ],
-  "updated_at": "2026-12-14T06:00:35.158434+00:00"
+  "updated_at": "2026-12-21T06:00:18.555899+00:00"
 }

@@ -72,7 +72,7 @@ For Linux browser launches, treat a persistent CDP service and a fresh `browser_
 
 4. For behavior-changing operations, verify the real effect after the change.
    - Tool enable/disable changes usually require a fresh session (`/reset` in chat, relaunch in CLI).
-   - Gateway/runtime changes often require restart.
+   - For plugin changes, read the CLI's live reload result before considering a restart; commands, hooks and transforms may activate immediately while tool schemas are deferred to a new session. For other gateway/runtime changes, verify whether a restart is required.
    - Cron fixes should be checked with `hermes cron status` and then `hermes cron tick` when immediate verification matters.
    - Browser availability requires a real `browser_exec` navigation and a read of the target page; `hermes doctor` or `hermes tools list` cannot prove either. If local Chromium fails to launch before DevTools (for example a missing shared library), treat it as a runtime dependency gap and do not alter browser-provider configuration until the host dependency is repaired. An HTTP fetch can verify the docs page separately, but cannot verify the browser.
 
@@ -232,6 +232,14 @@ hermes skills publish PATH  Publish to registry
 hermes skills browse        Browse all available skills
 hermes skills tap add REPO  Add a GitHub repo as skill source
 ```
+
+### Plugin catalog and activation
+
+For post-update questions, compare the previous and current installed releases and check the running gateway before attributing changes to the update. Label built-in functions, skills, installed plugins, and catalog-only plugins separately. Rank candidates by the user's actual workflows and gaps in the installed set; give each recommendation a concrete use, data-flow caveat, and observable success criterion. Keep explicitly deferred candidates out of an authorized batch of recommended plugins.
+
+Treat installation, permission grants, live activation, and a working user-facing flow as separate states. Apply least privilege, preserve the current chat where possible, and use public or synthetic inputs for initial verification. A plugin that observes requests or masks the main model payload does not establish protection for Telegram messages and attachments across storage, tools, or auxiliary model calls; verify each path before claiming coverage.
+
+For the catalog review, staged install, and verification procedure, load `references/plugin-catalog-and-activation.md`.
 
 ### MCP Servers
 
@@ -472,7 +480,14 @@ The registry of record is `hermes_cli/commands.py` — every consumer
 /redraw              Force a full UI repaint (CLI)
 ```
 
+### Persistent goals in a messaging session
+
+- Send `/goal <objective>` as its own message, with `/goal` at the start. Treat a slash command embedded below ordinary prose as a request in that turn, not as evidence that the gateway registered a goal.
+- Confirm with `/goal status` in the same chat. For troubleshooting when the command result is unavailable, identify the exact session, then inspect the profile's SQLite `state.db` in read-only mode: filter `state_meta` to that session's goal record and compare the objective, creation time, status, turns and last verdict against the request in `messages`. An old `done` entry or elapsed time says nothing about the new objective. Do not write to the session database to register or repair a goal.
+- Separate goal registration, autonomous continuation, and artifact verification. A judge's `done` verdict is not a quality certificate. For a qualitative brief, specify acceptance evidence and checks on the final revision; use deterministic goal gates where supported for objective checks. See https://hermes-agent.nousresearch.com/docs/user-guide/features/goals.
+
 ### Configuration
+
 ```
 /config              Show config (CLI)
 /model [name]        Show or change model
@@ -655,7 +670,7 @@ Enable/disable via `hermes tools` (interactive) or `hermes tools enable/disable 
 
 Full enumeration lives in `toolsets.py` as the `TOOLSETS` dict; `_HERMES_CORE_TOOLS` is the default bundle most platforms inherit from.
 
-Tool changes take effect on `/reset` (new session). They do NOT apply mid-conversation to preserve prompt caching. For a profile-local deterministic final-text editor, register `transform_llm_output`, return `None` when unchanged, and verify both a real one-shot transformation and the `gateway_transforms` hot-reload result. Avoid `hold_stream=True` for cosmetic cleanup: it suppresses interim commentary profile-wide. Keep semantic editing in concise authoring instructions and avoid new inference per ordinary reply.
+Tool changes take effect on `/reset` (new session). They do NOT apply mid-conversation to preserve prompt caching. For a profile-local deterministic final-text editor, register `transform_llm_output`, return `None` when unchanged, and verify both a real one-shot transformation and the `gateway_transforms` hot-reload result. Avoid `hold_stream=True` for cosmetic cleanup: it suppresses interim commentary profile-wide. Keep semantic editing in concise authoring instructions and avoid new inference per ordinary reply. Verify message and file coverage separately: a final-response hook transforms the reply body, not the contents of a file attached via `MEDIA:`. For document QA apply the `humanizer-ru` workflow to the exact artifact before delivery; a successful hook smoke test is not evidence that an attachment was edited.
 
 ---
 
@@ -1118,6 +1133,11 @@ Common gateway problems:
 - **Discord bot silent**: Must enable **Message Content Intent** in Bot → Privileged Gateway Intents.
 - **Slack bot only works in DMs**: Must subscribe to `message.channels` event. Without it, the bot ignores public channels.
 - **Windows-specific issues** (`Alt+Enter` newline, WinError 10106, UTF-8 BOM config, test suite, line endings): see the dedicated **Windows-Specific Quirks** section above.
+
+### Context compression starts earlier than expected
+
+- If the gateway reports `auto-lowered session threshold`, compare the original trigger, auxiliary model context and effective trigger in that warning. The saved `compression.threshold` alone does not tell you when the session compresses; the warning confirms the threshold adjustment, not a successful summary request.
+- If the warning says `Lowering compression.threshold cannot help here`, do not keep lowering the configured ratio. Hermes recomputes the trigger with a minimum ratio and an output-token reserve. If the earlier trigger is unwanted, check whether the configured `auxiliary.compression` route can use a model whose context fits the original trigger. After an authorized change, check the effective threshold in a fresh session and verify an actual summary if compression success is part of acceptance.
 
 ### Auxiliary models not working
 If `auxiliary` tasks (vision, compression, session_search) fail silently, the `auto` provider can't find a backend. Either set `OPENROUTER_API_KEY` or `GOOGLE_API_KEY`, or explicitly configure each auxiliary task's provider:
